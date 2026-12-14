@@ -255,3 +255,133 @@ a:hover{color:var(--c-primary-dark)}
   .mbar{display:grid}
   .band{padding:56px 0}
 }
+
+/* =========================================================================
+   Modern layer: softer shapes, depth and motion.
+   Radii and motion live here so a clinic can tone them up or down in one place.
+   ========================================================================= */
+:root{--r-xs:8px;--r-sm:12px;--r-md:18px;--r-lg:26px;--r-pill:999px;--ease:cubic-bezier(.2,.7,.2,1);--shadow-1:0 1px 2px rgba(32,49,46,.05),0 8px 24px -12px rgba(32,49,46,.18);--shadow-2:0 2px 4px rgba(32,49,46,.06),0 22px 44px -18px rgba(32,49,46,.28)}
+
+/* Buttons: pill shape, gentle lift, arrow nudge */
+.btn{border-radius:var(--r-pill);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(23,92,83,.65)}
+.btn:active{transform:translateY(0)}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-ghost:hover{box-shadow:none}
+.tlink{transition:gap .25s var(--ease),color .2s}
+.tlink:hover{gap:12px}
+
+/* Header: frosted glass, lifts on scroll */
+.hdr{background:rgba(250,249,246,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s var(--ease),border-color .3s}
+.hdr.is-scrolled{box-shadow:0 8px 28px -18px rgba(32,49,46,.35);border-bottom-color:transparent}
+.hdr-in{transition:height .3s var(--ease)}
+.hdr.is-scrolled .hdr-in{height:68px}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--c-primary);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.langs{border-radius:var(--r-pill);overflow:hidden;padding:3px;gap:2px;border-color:#D3DDD9}
+.langs a,.langs span{border-radius:var(--r-pill);min-height:36px;min-width:40px;transition:background .2s,color .2s}
+.langs a:hover{background:var(--c-surface-alt);color:var(--c-text)}
+
+/* Photos */
+.photo{border-radius:var(--r-lg)}
+.hero-img{border-radius:28px;box-shadow:var(--shadow-2)}
+.doc img{border-radius:var(--r-md)}
+
+/* Trust strip: soft tiles */
+.trust{border-top:0;gap:16px;margin-top:20px}
+.trust>div{background:#FFFFFF;border:1px solid #E3E9E6;border-radius:var(--r-md);padding:26px 24px 28px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.trust>div:hover{transform:translateY(-4px);box-shadow:var(--shadow-1)}
+
+/* Treatment cards */
+.tr-grid{border-top:0;gap:20px;column-gap:20px}
+.tr{background:#FFFFFF;border:1px solid #E3E9E6;border-radius:var(--r-lg);padding:30px 28px 28px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.tr:hover{transform:translateY(-6px);box-shadow:var(--shadow-2);border-color:transparent}
+.sec-sage .tr,.sec-sage .trust>div{border-color:transparent}
+
+/* Dentist cards */
+.docs .doc{background:#FFFFFF;border-top:0;border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-1)}
+.doc-lg{background:transparent;padding:0;box-shadow:none}
+
+/* Boxes, notes, tags */
+.box,.aside{border-radius:var(--r-lg)}
+.box{border-color:#E3E9E6;box-shadow:var(--shadow-1)}
+.notice,.placeholder{border-radius:var(--r-sm)}
+.ph-tag{border-radius:var(--r-pill);padding:4px 12px}
+.logos span{border-radius:var(--r-sm)}
+.grid2>div,.grid3>div{padding-left:18px;border-left:2px solid var(--c-accent)}
+
+/* Cost table in a rounded panel */
+.ctable-wrap{background:#FFFFFF;border-radius:var(--r-lg);padding:12px 32px 8px;box-shadow:var(--shadow-1)}
+.ctable th{padding-top:16px;border-bottom-color:#D3DDD9}
+.ctable tr:last-child td{border-bottom:0}
+.ctable tbody tr{transition:background .2s}
+.ctable tbody tr:hover{background:#F7FAF9}
+
+/* Journey steps as numbered cards */
+.steps{gap:16px}
+.step{border-top:0;background:var(--c-surface-alt);border-radius:var(--r-lg);padding:26px 22px 28px;position:relative;transition:transform .35s var(--ease)}
+.step:hover{transform:translateY(-4px)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c-primary);color:#fff;font-style:normal;font-family:var(--font-body);font-size:14px;font-weight:600}
+
+/* FAQ as soft rows */
+.faq{border-top:0;display:flex;flex-direction:column;gap:10px}
+.faq details{border:1px solid #E3E9E6;border-radius:var(--r-md);background:#FFFFFF;padding:0 22px;transition:box-shadow .3s var(--ease),border-color .3s}
+.faq details[open]{box-shadow:var(--shadow-1);border-color:transparent}
+.faq summary{padding:20px 0}
+.faq summary::after{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--c-surface-alt);font-size:20px;flex-shrink:0;transition:transform .3s var(--ease),background .3s}
+.faq details[open] summary::after{transform:rotate(180deg);background:var(--c-primary);color:#fff}
+.faq .ans{padding-right:24px}
+.sec-sage .faq details{border-color:transparent}
+
+/* Key facts strip on treatment pages */
+.keyfacts{border:0;background:var(--c-surface-alt);border-radius:var(--r-lg);padding:4px 26px}
+
+/* Blog cards */
+.post-card a:first-child{display:block;border-radius:var(--r-lg);overflow:hidden}
+.post-card img{border-radius:0;transition:transform .6s var(--ease)}
+.post-card:hover img{transform:scale(1.04)}
+
+/* CTA band: inset rounded panel */
+.band-outer{padding:24px 0 88px}
+.band{border-radius:32px;padding:64px 56px;background:var(--c-primary);position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-180px;background:rgba(255,255,255,.06)}
+.band::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:120px;bottom:-170px;background:rgba(255,255,255,.05)}
+.band>*{position:relative;z-index:1}
+
+/* Mobile contact bar */
+.mbar{background:rgba(250,249,246,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mbar a{border-radius:var(--r-pill)}
+
+/* Footer */
+.foot{border-radius:32px 32px 0 0}
+
+/* ---------------------------------------------------------------- Motion */
+@keyframes heroIn{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .hero h1,.js .hero .eyebrow{animation:riseIn .9s var(--ease) both}
+.js .hero-top>div:last-child{animation:riseIn .9s var(--ease) .15s both}
+.js .hero-img{animation:heroIn 1.4s var(--ease) .1s both}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+@media (max-width:1080px){
+  .ctable-wrap{padding:8px 24px}
+}
+@media (max-width:720px){
+  .trust{gap:12px}
+  .trust>div{padding:22px 20px}
+  .ctable-wrap{padding:4px 20px;border-radius:var(--r-md)}
+  .band{padding:44px 26px;border-radius:24px}
+  .band-outer{padding:8px 0 64px}
+  .hero-img{border-radius:20px}
+  .photo{border-radius:var(--r-md)}
+  .foot{border-radius:24px 24px 0 0}
+  .faq details{padding:0 18px}
+}

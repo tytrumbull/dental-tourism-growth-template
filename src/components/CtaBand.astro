@@ -11,12 +11,14 @@ const body = Astro.props.body ?? (locale === 'en'
   ? 'Tell us what you would like to change. Your dentist will review your case and send a written plan before you book any travel.'
   : 'Cuéntanos qué te gustaría cambiar. Tu dentista revisará tu caso y te enviará un plan por escrito antes de que reserves tu viaje.');
 ---
-<section class="band">
-  <div class="wrap band-in">
+<section class="band-outer">
+  <div class="wrap">
+  <div class="band band-in">
     <div><h2>{title}</h2><p>{body}</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.cta}</a>
       <WhatsAppLink locale={locale} class="btn btn-ghost" />
     </div>
+  </div>
   </div>
 </section>

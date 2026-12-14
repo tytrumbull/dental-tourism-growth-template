@@ -137,3 +137,28 @@ if (conv) {
 }
 
 export {};
+
+// ---------------------------------------------------------------- 5. Motion
+// Header lifts once the page scrolls.
+const hdr = document.querySelector<HTMLElement>('.hdr');
+const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 12);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Content fades up as it enters the viewport (skipped for reduced-motion users).
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const groups = ['.trust > div', '.tr-grid > .tr', '.steps > .step', '.faq > details', '.posts > .post-card', '.docs > .doc', '.grid2 > div', '.grid3 > div'];
+  const singles = ['.sec .sec-head', '.sec .two > *', '.sec .faq-wrap > div:first-child', '.ctable-wrap', '.band', '.phead .wrap > *', '.sec .prose > *', '.aside', '.form-wrap > *', '.doc-lg'];
+  const targets = new Set<HTMLElement>();
+  groups.forEach((sel) => document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => { el.style.setProperty('--i', String(i % 6)); targets.add(el); }));
+  singles.forEach((sel) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => targets.add(el)));
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+  );
+  targets.forEach((el) => {
+    if (el.closest('.hero')) return;
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}

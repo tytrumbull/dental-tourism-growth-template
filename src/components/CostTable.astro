@@ -20,6 +20,7 @@ const rows = treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => 
   stay: treatments[k][locale].stay,
 }));
 ---
+<div class="ctable-wrap">
 <table class="ctable">
   <caption class="sr-only">{locale === 'en' ? 'Typical structure and estimated starting prices by treatment' : 'Estructura habitual y precios estimados por tratamiento'}</caption>
   <thead><tr>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
@@ -34,3 +35,4 @@ const rows = treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => 
     ))}
   </tbody>
 </table>
+</div>
