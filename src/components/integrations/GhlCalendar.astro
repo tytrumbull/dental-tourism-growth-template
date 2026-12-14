@@ -11,7 +11,7 @@ const ui = t(locale).form;
 ---
 {src
   ? <>
-      <iframe class="ghl-frame" data-ghl-src={src} id={`${id}_booking`} title={ui.calendarTitle} style="min-height:720px" scrolling="no" loading="lazy"></iframe>
+      <iframe class="ghl-frame" data-ghl-src={src} id={`${id}_booking`} title={ui.calendarTitle} style="min-height:720px" loading="lazy"></iframe>
       <script is:inline src={site.ghl.embedScriptSrc} async></script>
     </>
   : <div class="placeholder" role="note"><strong>{ui.calendarTitle}</strong>{ui.calendarPlaceholder}</div>}
