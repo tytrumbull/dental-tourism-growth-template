@@ -13,7 +13,7 @@ const keys = treatmentKeys.filter((k) => site.treatments[k].enabled && k !== exc
     <article class="tr">
       <h3><a href={pathFor(k, locale)}>{treatments[k][locale].name}</a></h3>
       <p>{treatments[k][locale].short}</p>
-      <div><a class="tlink" href={pathFor(k, locale)} aria-label={`${t(locale).learnMore}: ${treatments[k][locale].name}`}>{t(locale).learnMore}</a></div>
+      <div><a class="tlink" href={pathFor(k, locale)}>{t(locale).learnMore}<span class="sr-only"> {locale === 'en' ? 'about' : 'sobre'} {treatments[k][locale].name}</span></a></div>
     </article>
   ))}
 </div>
