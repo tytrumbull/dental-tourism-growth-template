@@ -25,6 +25,8 @@ export const ui = {
     phonePlaceholder: '[Clinic phone]',
     whatsappPlaceholder: '[Clinic WhatsApp]',
     tbc: 'To be confirmed',
+    example: 'Example price',
+    custom: 'Custom quote',
     from: 'From',
     placeholder: 'Placeholder',
     footer: {
@@ -85,6 +87,8 @@ export const ui = {
     phonePlaceholder: '[Teléfono de la clínica]',
     whatsappPlaceholder: '[WhatsApp de la clínica]',
     tbc: 'Por confirmar',
+    example: 'Precio de ejemplo',
+    custom: 'Cotización a la medida',
     from: 'Desde',
     placeholder: 'Provisional',
     footer: {

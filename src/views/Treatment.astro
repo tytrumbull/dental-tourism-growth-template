@@ -12,7 +12,7 @@ import TreatmentGrid from '../components/TreatmentGrid.astro';
 import CtaBand from '../components/CtaBand.astro';
 import WhatsAppLink from '../components/WhatsAppLink.astro';
 import { breadcrumbSchema, faqSchema, procedureSchema } from '../data/schema';
-import { formatUSD } from '../lib/helpers';
+import { formatUSD, displayPrice } from '../lib/helpers';
 
 export interface Props { locale: Locale; alternates: Record<Locale, string>; treatment: TreatmentKey }
 const { locale, alternates, treatment } = Astro.props;
@@ -24,7 +24,8 @@ const L = locale === 'en'
   : { eyebrow: 'Tratamiento', trips: 'Viajes habituales', stay: 'Estancia en Playa', total: 'Duración total', price: 'Desde', goodFor: 'A quién puede ayudar', process: 'Cómo funciona el tratamiento', recovery: 'Recuperación y cuidados', faq: 'Preguntas sobre', other: 'Otros tratamientos', note: 'Cada caso es distinto. Los tiempos y la indicación los confirma tu dentista después de la valoración.', asideH: 'Solicita tu presupuesto', asideP: 'Un plan por escrito y un presupuesto desglosado antes de reservar tu viaje.', anesthesia: 'Comodidad' };
 const crumbs = [{ label: t(locale).nav.treatments, href: pathFor('treatments', locale) }, { label: c.name }];
 const photo = treatment === 'dental-implants' || treatment.startsWith('all-on') ? site.photos.procedure : site.photos.clinic;
-const price = cfg.priceFromUSD != null ? `${formatUSD(cfg.priceFromUSD, locale)} (${cfg.priceUnit[locale]})` : `${ui.tbc} (${cfg.priceUnit[locale]})`;
+const dp = displayPrice(cfg);
+const price = dp ? `${formatUSD(dp.value, locale)} (${cfg.priceUnit[locale]})${dp.example ? ` · ${ui.example}` : ''}` : `${ui.tbc} (${cfg.priceUnit[locale]})`;
 ---
 <BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} alternates={alternates} section="treatments"
   schema={[

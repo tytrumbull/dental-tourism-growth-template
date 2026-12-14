@@ -34,6 +34,8 @@ export interface TreatmentSettings {
   enabled: boolean;
   /** Verified starting price in USD, or null to show "To be confirmed". */
   priceFromUSD: number | null;
+  /** Illustrative price shown only in demo mode, labelled as an example. */
+  demoPriceFromUSD?: number | null;
   priceUnit: Localized;
 }
 

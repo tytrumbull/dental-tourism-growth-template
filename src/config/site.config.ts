@@ -192,15 +192,17 @@ export const site: SiteConfig = {
 
   // --------------------------------------------------------------------------
   // Treatments and prices. `priceFromUSD: null` shows "To be confirmed".
+  // `demoPriceFromUSD` is shown ONLY while demoMode is on, labelled as an
+  // illustrative example. It is never shown on a live clinic site.
   // Only enter prices the clinic has confirmed in writing.
   // --------------------------------------------------------------------------
   treatments: {
-    'dental-implants': { enabled: true, priceFromUSD: null, priceUnit: { en: 'single implant with crown', es: 'implante unitario con corona' } },
-    'all-on-4': { enabled: true, priceFromUSD: null, priceUnit: { en: 'per arch', es: 'por arcada' } },
-    'all-on-6': { enabled: true, priceFromUSD: null, priceUnit: { en: 'per arch', es: 'por arcada' } },
-    'porcelain-veneers': { enabled: true, priceFromUSD: null, priceUnit: { en: 'per tooth', es: 'por diente' } },
-    'dental-crowns': { enabled: true, priceFromUSD: null, priceUnit: { en: 'per tooth', es: 'por diente' } },
-    'full-mouth-restoration': { enabled: true, priceFromUSD: null, priceUnit: { en: 'custom plan', es: 'plan a la medida' } },
+    'dental-implants': { enabled: true, priceFromUSD: null, demoPriceFromUSD: 1600, priceUnit: { en: 'single implant with crown', es: 'implante unitario con corona' } },
+    'all-on-4': { enabled: true, priceFromUSD: null, demoPriceFromUSD: 9500, priceUnit: { en: 'per arch', es: 'por arcada' } },
+    'all-on-6': { enabled: true, priceFromUSD: null, demoPriceFromUSD: 11500, priceUnit: { en: 'per arch', es: 'por arcada' } },
+    'porcelain-veneers': { enabled: true, priceFromUSD: null, demoPriceFromUSD: 450, priceUnit: { en: 'per tooth', es: 'por diente' } },
+    'dental-crowns': { enabled: true, priceFromUSD: null, demoPriceFromUSD: 450, priceUnit: { en: 'per tooth', es: 'por diente' } },
+    'full-mouth-restoration': { enabled: true, priceFromUSD: null, demoPriceFromUSD: null, priceUnit: { en: 'custom plan', es: 'plan a la medida' } },
   },
   pricesLastVerified: null,
 

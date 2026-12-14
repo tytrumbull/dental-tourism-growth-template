@@ -25,7 +25,9 @@ const c = {
     compare: 'Comparing quotes',
     compareP: 'When you compare with a quote from home, check that both cover the same things: the same number of implants, the same type of crown or bridge, temporary teeth, follow-up visits and any guarantee terms. A lower price that leaves something out is not a saving.',
     faqs: [
-      { q: 'Why are prices shown as "to be confirmed"?', a: 'Prices are only published once the clinic has confirmed them in writing. Your personal estimate after consultation is always the figure to rely on.' },
+      site.demoMode
+        ? { q: 'Are these prices final?', a: 'No. The prices on this demonstration site are illustrative examples. A real clinic publishes only fees it has confirmed in writing, and your personal estimate after consultation is always the figure to rely on.' }
+        : { q: 'Why are prices shown as "to be confirmed"?', a: 'Prices are only published once the clinic has confirmed them in writing. Your personal estimate after consultation is always the figure to rely on.' },
       { q: 'Do I pay before I travel?', a: '[Deposit and payment policy to be confirmed by the clinic.]' },
       { q: 'Are flights and hotels included?', a: 'No. Estimates cover dental treatment only. Your coordinator can suggest accommodation near the clinic.' },
     ],
@@ -42,7 +44,9 @@ const c = {
     compare: 'Cómo comparar presupuestos',
     compareP: 'Al comparar con otro presupuesto, revisa que ambos incluyan lo mismo: el mismo número de implantes, el mismo tipo de corona o puente, dientes provisionales, citas de seguimiento y condiciones de garantía. Un precio más bajo que deja algo fuera no es un ahorro.',
     faqs: [
-      { q: '¿Por qué los precios dicen "por confirmar"?', a: 'Los precios solo se publican cuando la clínica los confirma por escrito. Tu presupuesto personal después de la consulta siempre es la cifra de referencia.' },
+      site.demoMode
+        ? { q: '¿Estos precios son definitivos?', a: 'No. Los precios de este sitio de demostración son ejemplos ilustrativos. Una clínica real solo publica honorarios confirmados por escrito, y tu presupuesto personal después de la consulta siempre es la cifra de referencia.' }
+        : { q: '¿Por qué los precios dicen "por confirmar"?', a: 'Los precios solo se publican cuando la clínica los confirma por escrito. Tu presupuesto personal después de la consulta siempre es la cifra de referencia.' },
       { q: '¿Pago antes de viajar?', a: '[Política de anticipo y pagos por confirmar con la clínica.]' },
       { q: '¿Incluye vuelos y hotel?', a: 'No. Los presupuestos cubren solo el tratamiento dental. Tu coordinador puede sugerirte hospedaje cerca de la clínica.' },
     ],

@@ -4,7 +4,7 @@ import type { Locale } from '../config/types';
 import { t } from '../i18n/ui';
 import { pathFor, treatmentKeys } from '../i18n/routes';
 import { treatments } from '../data/treatments';
-import { formatUSD } from '../lib/helpers';
+import { formatUSD, displayPrice } from '../lib/helpers';
 export interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ui = t(locale);
@@ -15,7 +15,7 @@ const rows = treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => 
   key: k,
   name: treatments[k][locale].name,
   unit: site.treatments[k].priceUnit[locale],
-  price: site.treatments[k].priceFromUSD,
+  price: displayPrice(site.treatments[k]),
   trips: treatments[k][locale].trips,
   stay: treatments[k][locale].stay,
 }));
@@ -28,7 +28,7 @@ const rows = treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => 
     {rows.map((r) => (
       <tr>
         <td><a href={pathFor(r.key, locale)}>{r.name}</a><small style="display:block;font-family:var(--font-body);font-size:13px;color:var(--c-muted);margin-top:4px">{r.unit}</small></td>
-        <td class="price" data-l={cols[1]}>{r.price != null ? <>{ui.from} {formatUSD(r.price, locale)}</> : <>$ ——<small>{ui.tbc}</small></>}</td>
+        <td class="price" data-l={cols[1]}>{r.price ? <>{ui.from} {formatUSD(r.price.value, locale)}{r.price.example && <small>{ui.example}</small>}</> : <>{r.key === 'full-mouth-restoration' && site.demoMode ? ui.custom : '$ ——'}<small>{site.demoMode && r.key === 'full-mouth-restoration' ? (locale === 'en' ? 'Based on your plan' : 'Según tu plan') : ui.tbc}</small></>}</td>
         <td data-l={cols[2]}>{r.trips}</td>
         <td data-l={cols[3]}>{r.stay}</td>
       </tr>

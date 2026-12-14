@@ -19,3 +19,11 @@ export const formatUSD = (n: number, locale: Locale) =>
 
 export const formatDate = (d: Date, locale: Locale) =>
   new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'es-MX', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
+
+/** Verified price, or (demo mode only) an illustrative example price. */
+export const displayPrice = (t: { priceFromUSD: number | null; demoPriceFromUSD?: number | null }) =>
+  t.priceFromUSD != null
+    ? { value: t.priceFromUSD, example: false }
+    : site.demoMode && t.demoPriceFromUSD != null
+      ? { value: t.demoPriceFromUSD, example: true }
+      : null;
