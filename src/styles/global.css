@@ -386,12 +386,11 @@ a:hover{color:var(--c-primary-dark)}
   .faq details{padding:0 18px}
 }
 
-/* Consultation: form gets the full content width so GoHighLevel's two-column
-   rows are not collapsed into its narrow (mobile) layout. Contact details sit below. */
-.form-wrap{grid-template-columns:1fr;gap:48px}
-.form-wrap aside{border-top:1px solid var(--c-line);padding-top:40px}
-.form-wrap .contact-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:0;margin-top:20px}
-.form-wrap .contact-list>div{border-bottom:0;padding:0}
-@media (max-width:1080px){.form-wrap .contact-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}}
-@media (max-width:720px){.form-wrap .contact-list{grid-template-columns:1fr;gap:18px}}
+/* Consultation: form and contact details side by side. The section is wider
+   than the rest of the page and the side column is narrow, so the form keeps
+   roughly 850-970px on desktop: wide enough for GoHighLevel's two-column rows. */
+
+.form-wrap{grid-template-columns:minmax(0,1fr) 250px;gap:44px}
+.form-wrap aside{position:sticky;top:110px;padding-top:6px}
+@media (max-width:1200px){.form-wrap{grid-template-columns:1fr;gap:40px}.form-wrap aside{position:static}}
 .form-card>p{max-width:680px}
