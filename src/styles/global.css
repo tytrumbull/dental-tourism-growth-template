@@ -385,3 +385,13 @@ a:hover{color:var(--c-primary-dark)}
   .foot{border-radius:24px 24px 0 0}
   .faq details{padding:0 18px}
 }
+
+/* Consultation: form gets the full content width so GoHighLevel's two-column
+   rows are not collapsed into its narrow (mobile) layout. Contact details sit below. */
+.form-wrap{grid-template-columns:1fr;gap:48px}
+.form-wrap aside{border-top:1px solid var(--c-line);padding-top:40px}
+.form-wrap .contact-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:0;margin-top:20px}
+.form-wrap .contact-list>div{border-bottom:0;padding:0}
+@media (max-width:1080px){.form-wrap .contact-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}}
+@media (max-width:720px){.form-wrap .contact-list{grid-template-columns:1fr;gap:18px}}
+.form-card>p{max-width:680px}

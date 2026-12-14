@@ -64,7 +64,10 @@ export const site: SiteConfig = {
     },
     /** Optional. Used in structured data. Leave null until confirmed. */
     geo: null,
-    hours: { en: '[Opening hours]', es: '[Horario de atención]' },
+    hours: {
+      en: 'Monday to Friday, 9:00 a.m. to 6:00 p.m. · Saturday, 9:00 a.m. to 2:00 p.m.',
+      es: 'Lunes a viernes, de 9:00 a 18:00 · Sábado, de 9:00 a 14:00',
+    },
     /** Google Maps share link, optional. */
     mapUrl: '',
     founded: null,
