@@ -3,6 +3,7 @@
 import site from '../../config/site.config';
 import type { Locale } from '../../config/types';
 import { t } from '../../i18n/ui';
+import { ghlSrcScript } from './ghlSrc';
 export interface Props { locale: Locale }
 const { locale } = Astro.props;
 const id = site.ghl.calendars.consultation[locale] || site.ghl.calendars.consultation.en;
@@ -11,7 +12,9 @@ const ui = t(locale).form;
 ---
 {src
   ? <>
-      <iframe class="ghl-frame" data-ghl-src={src} id={`${id}_booking`} title={ui.calendarTitle} style="min-height:720px" loading="lazy"></iframe>
+      <iframe class="ghl-frame" data-ghl-src={src} id={`${id}_booking`} title={ui.calendarTitle} style="min-height:720px"></iframe>
+      <script is:inline set:html={ghlSrcScript(`${id}_booking`)}></script>
+      <noscript><iframe class="ghl-frame" src={src} title={ui.calendarTitle} style="min-height:720px"></iframe></noscript>
       <script is:inline src={site.ghl.embedScriptSrc} async></script>
     </>
   : <div class="placeholder" role="note"><strong>{ui.calendarTitle}</strong>{ui.calendarPlaceholder}</div>}

@@ -89,18 +89,8 @@ if (isNewTouch) {
 }
 
 // ---------------------------------------------------------------- 3. GHL embeds
-const last = attribution.last || {};
-document.querySelectorAll<HTMLIFrameElement>('iframe[data-ghl-src]').forEach((frame) => {
-  const url = new URL(frame.dataset.ghlSrc as string);
-  KEYS.forEach((k) => {
-    const v = current[k] || last[k];
-    if (v) url.searchParams.set(k, v);
-  });
-  if (last.referrer) url.searchParams.set('referrer', last.referrer);
-  url.searchParams.set('landing_page', last.landing_page || location.pathname);
-  url.searchParams.set('page_url', location.origin + location.pathname);
-  frame.src = url.toString();
-});
+// Handled by an inline script placed right after each iframe (see
+// src/components/integrations/ghlSrc.ts) so forms never wait on this file.
 
 // ---------------------------------------------------------------- 4. Conversions
 function track(event: 'phone_click' | 'whatsapp_click' | 'consultation_request' | 'booking_confirmed' | 'cta_click', labelKey?: keyof Cfg['labels']) {
@@ -148,7 +138,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 // Content fades up as it enters the viewport (skipped for reduced-motion users).
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const groups = ['.trust > div', '.tr-grid > .tr', '.steps > .step', '.faq > details', '.posts > .post-card', '.docs > .doc', '.grid2 > div', '.grid3 > div'];
-  const singles = ['.sec .sec-head', '.sec .two > *', '.sec .faq-wrap > div:first-child', '.ctable-wrap', '.band', '.phead .wrap > *', '.sec .prose > *', '.aside', '.form-wrap > *', '.doc-lg'];
+  const singles = ['.sec .sec-head', '.sec .two > *', '.sec .faq-wrap > div:first-child', '.ctable-wrap', '.band', '.phead .wrap > *', '.sec .prose > *', '.aside', '.doc-lg'];
   const targets = new Set<HTMLElement>();
   groups.forEach((sel) => document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => { el.style.setProperty('--i', String(i % 6)); targets.add(el); }));
   singles.forEach((sel) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => targets.add(el)));

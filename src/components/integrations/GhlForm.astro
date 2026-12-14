@@ -8,6 +8,7 @@
 import site from '../../config/site.config';
 import type { Locale } from '../../config/types';
 import { t } from '../../i18n/ui';
+import { ghlSrcScript } from './ghlSrc';
 export interface Props { locale: Locale; form?: 'consultation' }
 const { locale, form = 'consultation' } = Astro.props;
 const cfg = site.ghl.forms[form];
@@ -17,7 +18,9 @@ const ui = t(locale).form;
 ---
 {src
   ? <>
-      <iframe class="ghl-frame" data-ghl-src={src} id={`inline-${id}`} title={ui.title} style={`height:${cfg.height}px`} data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name={ui.title} data-height={String(cfg.height)} data-form-id={id} loading="lazy" allowtransparency="true"></iframe>
+      <iframe class="ghl-frame" data-ghl-src={src} id={`inline-${id}`} title={ui.title} style={`height:${cfg.height}px`} data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name={ui.title} data-height={String(cfg.height)} data-form-id={id} allowtransparency="true"></iframe>
+      <script is:inline set:html={ghlSrcScript(`inline-${id}`)}></script>
+      <noscript><iframe class="ghl-frame" src={src} title={ui.title} style={`height:${cfg.height}px`}></iframe></noscript>
       <script is:inline src={site.ghl.embedScriptSrc} async></script>
     </>
   : <div class="placeholder" role="note"><strong>{ui.placeholderTitle}</strong>{ui.placeholderBody}</div>}
