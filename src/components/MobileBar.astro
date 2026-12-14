@@ -7,9 +7,11 @@ import WhatsAppLink from './WhatsAppLink.astro';
 export interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ui = t(locale);
+const onHome = Astro.url.pathname === pathFor('home', locale);
+const contactHref = onHome ? '#consultation' : `${pathFor('contact', locale)}#consultation`;
 ---
 <nav class="mbar" aria-label={ui.quickContact}>
   <PhoneLink locale={locale} icon label={ui.call} />
   <WhatsAppLink locale={locale} icon label="WhatsApp" />
-  <a class="go" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.ctaShort}</a>
+  <a class="go" href={contactHref} data-cta>{ui.ctaShort}</a>
 </nav>

@@ -17,7 +17,8 @@ const links = [
   { key: 'clinic', href: pathFor('about', locale), label: ui.nav.clinic },
   { key: 'faq', href: pathFor('faq', locale), label: ui.nav.faq },
 ];
-const contactHref = `${pathFor('contact', locale)}#consultation`;
+const onHome = Astro.url.pathname === pathFor('home', locale);
+const contactHref = onHome ? '#consultation' : `${pathFor('contact', locale)}#consultation`;
 ---
 <header class="hdr">
   <div class="wrap hdr-in">
