@@ -6,7 +6,7 @@ translationKey: dental-tourism-checklist
 status: published
 publishedAt: 2026-11-18
 category: Planeación
-author: Riviera Dental Studio
+author: Brisa Dental Studio
 clinicalReviewer: "[Revisor clínico]"
 featuredImage: ../../../assets/photos/intro-consultation.jpg
 featuredImageAlt: Dentista conversando con una paciente antes de la consulta

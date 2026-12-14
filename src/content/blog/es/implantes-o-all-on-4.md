@@ -6,7 +6,7 @@ translationKey: implants-vs-all-on-4
 status: published
 publishedAt: 2026-11-25
 category: Tratamientos
-author: Riviera Dental Studio
+author: Brisa Dental Studio
 clinicalReviewer: "[Revisor clínico]"
 featuredImage: ../../../assets/photos/procedure.jpg
 featuredImageAlt: Dentista realizando un procedimiento bajo iluminación clínica

@@ -26,7 +26,7 @@
  */
 import type { Config } from '@netlify/functions';
 
-const DEFAULT_AUTHOR = 'Riviera Dental Studio';
+const DEFAULT_AUTHOR = 'Brisa Dental Studio';
 
 const pick = (o: Record<string, unknown>, keys: string[]): string => {
   for (const k of keys) {

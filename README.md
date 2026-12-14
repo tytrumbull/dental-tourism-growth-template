@@ -1,6 +1,6 @@
 # Dental Tourism Growth: website template
 
-A bilingual (English / Mexican Spanish) website template for dental clinics that serve international patients, built by Qonda Digital and BlueBot. The demo brand is **Riviera Dental Studio**, a fictional clinic in Playa del Carmen.
+A bilingual (English / Mexican Spanish) website template for dental clinics that serve international patients, built by Qonda Digital and BlueBot. The demo brand is **Brisa Dental Studio**, a fictional clinic in Playa del Carmen.
 
 - **Stack:** Astro 7, TypeScript, plain CSS. Static output, hosted on Netlify.
 - **Leads:** GoHighLevel forms, calendars, external tracking and DNI call tracking.

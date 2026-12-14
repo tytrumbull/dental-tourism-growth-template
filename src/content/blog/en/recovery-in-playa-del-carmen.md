@@ -6,7 +6,7 @@ translationKey: recovery-playa
 status: published
 publishedAt: 2026-12-02
 category: Travel
-author: Riviera Dental Studio
+author: Brisa Dental Studio
 clinicalReviewer: "[Clinical reviewer]"
 featuredImage: ../../../assets/photos/travel-beach.jpg
 featuredImageAlt: White sand beach with a palm tree and turquoise sea

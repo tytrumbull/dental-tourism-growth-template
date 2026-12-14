@@ -6,7 +6,7 @@ translationKey: recovery-playa
 status: published
 publishedAt: 2026-12-02
 category: Viaje
-author: Riviera Dental Studio
+author: Brisa Dental Studio
 clinicalReviewer: "[Revisor clínico]"
 featuredImage: ../../../assets/photos/travel-beach.jpg
 featuredImageAlt: Playa de arena blanca con palmera y mar turquesa

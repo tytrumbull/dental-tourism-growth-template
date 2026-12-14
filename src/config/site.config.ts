@@ -47,7 +47,7 @@ export const site: SiteConfig = {
   // Clinic identity
   // --------------------------------------------------------------------------
   clinic: {
-    name: 'Riviera Dental Studio',
+    name: 'Brisa Dental Studio',
     legalName: '[Clinic legal name]',
     wordmarkSub: 'Playa del Carmen',
     description: {
@@ -83,8 +83,8 @@ export const site: SiteConfig = {
       /** Digits only, with country code, e.g. 5219841234567 */
       number: pick(env.PUBLIC_WHATSAPP_NUMBER, ''),
       prefill: {
-        en: 'Hello, I would like information about dental treatment at Riviera Dental Studio.',
-        es: 'Hola, me gustaría recibir información sobre un tratamiento dental en Riviera Dental Studio.',
+        en: 'Hello, I would like information about dental treatment at Brisa Dental Studio.',
+        es: 'Hola, me gustaría recibir información sobre un tratamiento dental en Brisa Dental Studio.',
       },
     },
     email: '',
