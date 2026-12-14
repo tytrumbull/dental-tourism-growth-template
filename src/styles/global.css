@@ -145,8 +145,9 @@ a:hover{color:var(--c-primary-dark)}
 
 /* Consultation */
 .form-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:start}
-.form-card{background:var(--c-bg);padding:44px;border:1px solid var(--c-line);border-radius:2px}
-.ghl-frame{width:100%;border:0;min-height:600px;display:block}
+.form-card{background:transparent;padding:0;border:0}
+.consult{background:var(--c-bg);border-top:1px solid var(--c-line)}
+.ghl-frame{width:100%;border:0;min-height:560px;display:block;background:transparent;margin-left:0;overflow:hidden}
 .notice{background:var(--c-accent-soft);padding:14px 16px;font-size:14px;color:#3E3423;border-radius:2px;margin:20px 0}
 .placeholder{border:1px dashed var(--c-primary);padding:28px;border-radius:2px;color:var(--c-primary);background:#F4F8F6}
 .placeholder strong{display:block;font-family:var(--font-display);font-weight:400;font-size:22px;color:var(--c-text);margin-bottom:8px}
@@ -241,7 +242,7 @@ a:hover{color:var(--c-primary-dark)}
   .trust>div{padding:24px 0}
   .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:32px}
   .doc,.doc-lg{grid-template-columns:120px 1fr;gap:18px}
-  .box,.form-card{padding:24px 20px}
+  .box{padding:24px 20px}
   .phead{padding:40px 0 40px}
   .prose{font-size:17px}
   .ctable thead{display:none}

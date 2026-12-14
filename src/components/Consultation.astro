@@ -14,7 +14,7 @@ const Heading = headingLevel;
 const a = site.clinic.address;
 const address = [a.street, a.city, a.region, a.countryName[locale]].filter((x) => x && !x.startsWith('[')).join(', ');
 ---
-<section class="sec sec-sage" id="consultation">
+<section class="sec consult" id="consultation">
   <div class="wrap form-wrap">
     <div class="form-card">
       <span class="eyebrow">{locale === 'en' ? 'Consultation' : 'Consulta'}</span>
