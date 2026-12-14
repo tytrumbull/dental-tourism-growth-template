@@ -27,7 +27,7 @@ const address = [a.street, a.city, a.region, a.countryName[locale]].filter((x) =
       <h2 style="font-size:32px">{ui.orTalk}</h2>
       <div class="contact-list">
         <div><span class="k">{t(locale).callUs}</span><PhoneLink locale={locale} /></div>
-        <div><span class="k">WhatsApp</span><WhatsAppLink locale={locale} /></div>
+        <div><span class="k">WhatsApp</span><WhatsAppLink locale={locale} label={site.contact.whatsapp.number ? (site.contact.whatsapp.display || undefined) : undefined} /></div>
         <div><span class="k">{ui.address}</span><p>{isReal(a.street) ? address : `[${locale === 'en' ? 'Clinic address' : 'Dirección de la clínica'}], ${address}`}</p></div>
         <div><span class="k">{ui.hours}</span><p>{site.clinic.hours[locale]}</p></div>
       </div>

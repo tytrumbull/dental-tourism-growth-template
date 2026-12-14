@@ -61,7 +61,7 @@ export interface SiteConfig {
   };
   contact: {
     phone: { display: string; e164: string };
-    whatsapp: { number: string; prefill: Localized };
+    whatsapp: { number: string; display: string; prefill: Localized };
     email: string;
   };
   brand: {

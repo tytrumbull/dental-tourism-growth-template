@@ -82,6 +82,8 @@ export const site: SiteConfig = {
     whatsapp: {
       /** Digits only, with country code, e.g. 5219841234567 */
       number: pick(env.PUBLIC_WHATSAPP_NUMBER, ''),
+      /** How the WhatsApp number is shown in contact details, e.g. +52 322 123 4567 */
+      display: pick(env.PUBLIC_WHATSAPP_DISPLAY, ''),
       prefill: {
         en: 'Hello, I would like information about dental treatment at Brisa Dental Studio.',
         es: 'Hola, me gustaría recibir información sobre un tratamiento dental en Brisa Dental Studio.',
