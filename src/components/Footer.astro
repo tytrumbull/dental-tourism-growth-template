@@ -1,0 +1,43 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, treatmentKeys } from '../i18n/routes';
+import { treatments } from '../data/treatments';
+import { isReal } from '../lib/helpers';
+export interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+const f = ui.footer;
+const year = new Date().getFullYear();
+const patients = [
+  { href: pathFor('costs', locale), label: locale === 'en' ? 'Treatment costs' : 'Costos' },
+  { href: pathFor('dental-tourism', locale), label: locale === 'en' ? 'Dental tourism in Mexico' : 'Turismo dental en México' },
+  { href: pathFor('plan-trip', locale), label: locale === 'en' ? 'Plan your trip' : 'Planea tu viaje' },
+  { href: pathFor('faq', locale), label: locale === 'en' ? 'FAQs' : 'Preguntas frecuentes' },
+  { href: pathFor('blog', locale), label: 'Blog' },
+];
+const clinic = [
+  { href: pathFor('about', locale), label: locale === 'en' ? 'About the clinic' : 'Nosotros' },
+  { href: pathFor('dentists', locale), label: locale === 'en' ? 'Meet the dentists' : 'Dentistas' },
+  { href: pathFor('contact', locale), label: locale === 'en' ? 'Contact' : 'Contacto' },
+  { href: pathFor('privacy', locale), label: locale === 'en' ? 'Privacy notice' : 'Aviso de privacidad' },
+];
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stack" style="gap:16px">
+        <a class="brand" href={pathFor('home', locale)}><b>{site.clinic.name}</b><span>{site.clinic.wordmarkSub}</span></a>
+        <p style="max-width:320px">{f.tagline}</p>
+      </div>
+      <div><h2>{f.treatments}</h2><ul>{treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => <li><a href={pathFor(k, locale)}>{treatments[k][locale].name}</a></li>)}</ul></div>
+      <div><h2>{f.patients}</h2><ul>{patients.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+      <div><h2>{f.clinic}</h2><ul>{clinic.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {site.clinic.name}{site.demoMode && ` · ${f.demo}`}</span>
+      <span>{f.reviewedBy} {isReal(site.compliance.clinicalReviewer) ? site.compliance.clinicalReviewer : f.reviewerTbc} · {f.permit} {isReal(site.compliance.cofeprisAdPermit) ? site.compliance.cofeprisAdPermit : f.permitTbc}</span>
+    </div>
+  </div>
+</footer>

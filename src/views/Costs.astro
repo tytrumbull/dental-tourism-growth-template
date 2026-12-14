@@ -1,0 +1,69 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CostTable from '../components/CostTable.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { formatDate } from '../lib/helpers';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const c = {
+  en: {
+    label: 'Treatment costs',
+    title: 'Dental Treatment Costs in Playa del Carmen',
+    description: 'How dental treatment costs work in Playa del Carmen: what an itemized estimate includes, typical trip structure by treatment and how to compare quotes.',
+    h1: 'Clear estimates before you commit.',
+    lede: 'Dental fees depend on your diagnosis, the materials used and the number of visits. Here is how treatment is usually structured, and what your personal estimate will include.',
+    incl: 'What your estimate includes',
+    inclList: ['Each procedure, listed separately', 'Materials and, for implants, the implant system', 'Number of visits and approximate dates', 'Any preliminary treatment such as extractions, grafts or root canals', 'What is not included, such as flights and accommodation'],
+    compare: 'Comparing quotes',
+    compareP: 'When you compare with a quote from home, check that both cover the same things: the same number of implants, the same type of crown or bridge, temporary teeth, follow-up visits and any guarantee terms. A lower price that leaves something out is not a saving.',
+    faqs: [
+      { q: 'Why are prices shown as "to be confirmed"?', a: 'Prices are only published once the clinic has confirmed them in writing. Your personal estimate after consultation is always the figure to rely on.' },
+      { q: 'Do I pay before I travel?', a: '[Deposit and payment policy to be confirmed by the clinic.]' },
+      { q: 'Are flights and hotels included?', a: 'No. Estimates cover dental treatment only. Your coordinator can suggest accommodation near the clinic.' },
+    ],
+    verified: 'Prices last verified',
+  },
+  es: {
+    label: 'Costos',
+    title: 'Costos de tratamientos dentales en Playa del Carmen',
+    description: 'Cómo funcionan los costos de tratamiento dental en Playa del Carmen: qué incluye un presupuesto desglosado, viajes habituales por tratamiento y cómo comparar.',
+    h1: 'Presupuestos claros antes de decidir.',
+    lede: 'Los honorarios dependen de tu diagnóstico, los materiales y el número de citas. Así se organiza normalmente cada tratamiento y esto es lo que incluirá tu presupuesto.',
+    incl: 'Qué incluye tu presupuesto',
+    inclList: ['Cada procedimiento por separado', 'Materiales y, en implantes, el sistema utilizado', 'Número de citas y fechas aproximadas', 'Tratamientos previos como extracciones, injertos o endodoncias', 'Lo que no incluye, como vuelos y hospedaje'],
+    compare: 'Cómo comparar presupuestos',
+    compareP: 'Al comparar con otro presupuesto, revisa que ambos incluyan lo mismo: el mismo número de implantes, el mismo tipo de corona o puente, dientes provisionales, citas de seguimiento y condiciones de garantía. Un precio más bajo que deja algo fuera no es un ahorro.',
+    faqs: [
+      { q: '¿Por qué los precios dicen "por confirmar"?', a: 'Los precios solo se publican cuando la clínica los confirma por escrito. Tu presupuesto personal después de la consulta siempre es la cifra de referencia.' },
+      { q: '¿Pago antes de viajar?', a: '[Política de anticipo y pagos por confirmar con la clínica.]' },
+      { q: '¿Incluye vuelos y hotel?', a: 'No. Los presupuestos cubren solo el tratamiento dental. Tu coordinador puede sugerirte hospedaje cerca de la clínica.' },
+    ],
+    verified: 'Precios verificados el',
+  },
+}[locale];
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="costs" schema={[breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: c.label, href: pathFor('costs', locale) }]), faqSchema(c.faqs)]}>
+  <PageHeader locale={locale} eyebrow={c.label} title={c.h1} lede={c.lede} crumbs={[{ label: c.label }]} />
+  <section class="sec">
+    <div class="wrap">
+      <CostTable locale={locale} />
+      {site.pricesLastVerified && <p class="small muted" style="margin-top:16px">{c.verified} {formatDate(new Date(site.pricesLastVerified), locale)}</p>}
+    </div>
+  </section>
+  <section class="sec sec-sage">
+    <div class="wrap two top">
+      <div><h2 class="h2" style="margin-bottom:24px">{c.incl}</h2><ul class="prose">{c.inclList.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 class="h2" style="margin-bottom:24px">{c.compare}</h2><p class="lede">{c.compareP}</p></div>
+    </div>
+  </section>
+  <section class="sec"><div class="wrap faq-wrap"><h2 class="h2">{ui.nav.faq}</h2><FaqList items={c.faqs} /></div></section>
+  <CtaBand locale={locale} />
+</BaseLayout>

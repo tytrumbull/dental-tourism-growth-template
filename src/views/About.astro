@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema, clinicSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const label = locale === 'en' ? 'About the clinic' : 'Nosotros';
+const c = {
+  en: {
+    title: `About ${site.clinic.name}`,
+    description: `${site.clinic.name} is a dental studio in Playa del Carmen designed for patients who travel from the United States and Canada.`,
+    h1: 'A dental studio designed for patients who travel.',
+    lede: 'We built our clinic around one question: what does a patient who has flown in for treatment actually need?',
+    sections: [
+      { h: 'Planning before travel', p: 'Most of the important decisions happen before you board a plane. Your dentist reviews your case by video, explains the options and sends a written plan and itemized estimate. You decide with the full picture, at home.' },
+      { h: 'One coordinator, start to finish', p: 'You will have a single bilingual coordinator who books appointments around your stay, answers questions between visits and checks in after you return home.' },
+      { h: 'Modern, private treatment rooms', p: 'Our studio is bright and calm, with private treatment rooms and digital planning. [Equipment and facility details to be confirmed by the clinic.]' },
+      { h: 'Honest advice', p: 'Sometimes the right answer is a smaller treatment, or treatment closer to home. We will tell you when that is the case.' },
+    ],
+    values: 'What you can expect from us',
+    list: ['A written treatment plan and itemized estimate before travel', 'Credentials and licence numbers published for every dentist', 'No pressure to add treatment you did not ask about', 'Clinical records handled only through secure channels', 'Clear aftercare instructions in English'],
+  },
+  es: {
+    title: `Sobre ${site.clinic.name}`,
+    description: `${site.clinic.name} es un estudio dental en Playa del Carmen pensado para pacientes que viajan para atenderse.`,
+    h1: 'Un estudio dental pensado para pacientes que viajan.',
+    lede: 'Construimos la clínica alrededor de una pregunta: ¿qué necesita de verdad un paciente que viaja para su tratamiento?',
+    sections: [
+      { h: 'Planeación antes del viaje', p: 'Las decisiones importantes se toman antes de subir al avión. Tu dentista revisa tu caso por videollamada, te explica las opciones y te envía un plan por escrito y un presupuesto desglosado. Decides con toda la información, desde casa.' },
+      { h: 'Un coordinador de principio a fin', p: 'Tendrás un coordinador bilingüe que agenda tus citas según tu estancia, resuelve dudas entre visitas y te da seguimiento al regresar a casa.' },
+      { h: 'Consultorios modernos y privados', p: 'Nuestro estudio es luminoso y tranquilo, con consultorios privados y planeación digital. [Detalles de equipo e instalaciones por confirmar con la clínica.]' },
+      { h: 'Consejo honesto', p: 'A veces la respuesta correcta es un tratamiento más sencillo, o atenderte cerca de casa. Te lo diremos cuando sea así.' },
+    ],
+    values: 'Lo que puedes esperar de nosotros',
+    list: ['Un plan de tratamiento por escrito y un presupuesto desglosado antes de viajar', 'Formación y cédula profesional publicadas para cada dentista', 'Sin presión para sumar tratamientos que no pediste', 'Expedientes clínicos solo por canales seguros', 'Indicaciones claras de cuidados posteriores'],
+  },
+}[locale];
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="clinic" schema={[clinicSchema(locale), breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label, href: pathFor('about', locale) }])]}>
+  <PageHeader locale={locale} eyebrow={ui.nav.clinic} title={c.h1} lede={c.lede} crumbs={[{ label }]} />
+  <section class="sec">
+    <div class="wrap two top">
+      <Image class="photo" style="aspect-ratio:4/5" src={site.photos.clinic.src} alt={site.photos.clinic.alt[locale]} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 560px" />
+      <div class="stack" style="gap:36px">
+        {c.sections.map((s) => <div><h2 class="h3" style="margin-bottom:10px">{s.h}</h2><p class="muted">{s.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-sage">
+    <div class="wrap two top">
+      <h2 class="h2">{c.values}</h2>
+      <ul class="prose" style="margin:0">{c.list.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href={pathFor('dentists', locale)}>{locale === 'en' ? 'Meet the dentists' : 'Conoce a los dentistas'}</a>
+      <a class="btn btn-ghost" href={pathFor('plan-trip', locale)}>{locale === 'en' ? 'Plan your trip' : 'Planea tu viaje'}</a>
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</BaseLayout>

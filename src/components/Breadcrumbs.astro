@@ -1,0 +1,13 @@
+---
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+export interface Props { locale: Locale; items: { label: string; href?: string }[] }
+const { locale, items } = Astro.props;
+const all = [{ label: t(locale).home, href: pathFor('home', locale) }, ...items];
+---
+<nav class="crumbs" aria-label={t(locale).breadcrumb}>
+  <ol>
+    {all.map((i, n) => <li>{i.href && n < all.length - 1 ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
+  </ol>
+</nav>

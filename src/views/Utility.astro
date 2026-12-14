@@ -1,0 +1,33 @@
+---
+/** Thank-you and booking-confirmed pages. Set as redirect URLs in GoHighLevel. Never indexed. */
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+export interface Props { locale: Locale; alternates: Record<Locale, string>; page: 'thank-you' | 'booking-confirmed' }
+const { locale, alternates, page } = Astro.props;
+const copy = {
+  'thank-you': {
+    en: { title: 'Thank you', h1: 'Thank you. We have your request.', p: 'A patient coordinator will reply within one business day. If you would like to add anything, you can message us on WhatsApp.' },
+    es: { title: 'Gracias', h1: 'Gracias. Recibimos tu solicitud.', p: 'Un coordinador te responderá en un día hábil. Si quieres agregar algo, escríbenos por WhatsApp.' },
+  },
+  'booking-confirmed': {
+    en: { title: 'Booking confirmed', h1: 'Your consultation is booked.', p: 'You will receive a confirmation with the video call link. If you need to change the time, use the link in that message.' },
+    es: { title: 'Cita confirmada', h1: 'Tu consulta está agendada.', p: 'Recibirás una confirmación con el enlace de la videollamada. Si necesitas cambiar el horario, usa el enlace de ese mensaje.' },
+  },
+}[page][locale];
+---
+<BaseLayout locale={locale} title={copy.title} description={copy.p} alternates={alternates} noindex conversion={page === 'booking-confirmed' ? 'booking' : 'consultation'}>
+  <section class="sec" style="min-height:52vh">
+    <div class="wrap narrow stack">
+      <h1 class="h2" style="font-size:clamp(40px,5vw,64px)">{copy.h1}</h1>
+      <p class="lede">{copy.p}</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <WhatsAppLink locale={locale} class="btn" />
+        <a class="btn btn-ghost" href={pathFor('plan-trip', locale)}>{locale === 'en' ? 'Plan your trip' : 'Planea tu viaje'}</a>
+      </div>
+      <p class="small muted" style="margin-top:12px"><a href={pathFor('home', locale)}>{t(locale).home}</a></p>
+    </div>
+  </section>
+</BaseLayout>

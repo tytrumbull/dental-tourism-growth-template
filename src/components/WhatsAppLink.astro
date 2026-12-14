@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import { whatsappHref } from '../lib/helpers';
+import Icon from './Icon.astro';
+export interface Props { locale: Locale; class?: string; icon?: boolean; label?: string }
+const { locale, class: cls, icon = false, label } = Astro.props;
+const href = whatsappHref(locale);
+const text = label ?? (href ? 'WhatsApp' : t(locale).whatsappPlaceholder);
+---
+{href
+  ? <a class={cls} href={href} target="_blank" rel="noopener" data-whatsapp>{icon && <Icon name="whatsapp" />}{text}</a>
+  : <a class={cls} href={`${pathFor('contact', locale)}#consultation`}>{icon && <Icon name="whatsapp" />}{text}</a>}

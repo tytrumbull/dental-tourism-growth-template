@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqGroups } from '../data/faqs';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const groups = faqGroups[locale];
+const c = locale === 'en'
+  ? { label: 'FAQs', title: 'Dental Tourism FAQs', description: 'Answers to common questions about dental treatment in Playa del Carmen: safety, costs, insurance, number of trips, language and aftercare.', h1: 'Frequently asked questions.', lede: 'Straight answers to the questions patients ask most. If yours is not here, ask us during your video consultation.' }
+  : { label: 'Preguntas frecuentes', title: 'Preguntas frecuentes sobre turismo dental', description: 'Respuestas a preguntas comunes sobre tratamiento dental en Playa del Carmen: seguridad, costos, seguros, número de viajes, idioma y seguimiento.', h1: 'Preguntas frecuentes.', lede: 'Respuestas claras a lo que más nos preguntan. Si la tuya no está aquí, pregúntanos en tu videollamada.' };
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="faq" schema={[breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: c.label, href: pathFor('faq', locale) }]), faqSchema(groups.flatMap((g) => g.items))]}>
+  <PageHeader locale={locale} eyebrow={ui.nav.faq} title={c.h1} lede={c.lede} crumbs={[{ label: c.label }]} />
+  {groups.map((g, i) => (
+    <section class={`sec${i % 2 ? ' sec-sage' : ''}`}>
+      <div class="wrap faq-wrap"><h2 class="h2">{g.title}</h2><FaqList items={g.items} openFirst={false} /></div>
+    </section>
+  ))}
+  <CtaBand locale={locale} />
+</BaseLayout>

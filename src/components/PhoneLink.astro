@@ -1,0 +1,21 @@
+---
+/**
+ * The clinic phone number. HighLevel DNI finds the "swapping number" in the
+ * page text and replaces it (text and tel: link) for tracked visitors, so the
+ * number must appear here exactly as configured in site.config.ts.
+ * Without a number configured, shows a placeholder that links to Contact.
+ */
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import { telHref, isReal } from '../lib/helpers';
+import Icon from './Icon.astro';
+export interface Props { locale: Locale; class?: string; icon?: boolean; label?: string }
+const { locale, class: cls, icon = false, label } = Astro.props;
+const href = telHref();
+const display = site.contact.phone.display;
+---
+{href && isReal(display)
+  ? <a class={cls} href={href} data-dni-phone>{icon && <Icon name="phone" />}{label ?? <span>{display}</span>}</a>
+  : <a class={cls} href={`${pathFor('contact', locale)}#consultation`}>{icon && <Icon name="phone" />}{label ?? t(locale).phonePlaceholder}</a>}

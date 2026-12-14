@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+const isEs = Astro.url.pathname.startsWith('/es/');
+const locale = isEs ? 'es' : 'en';
+const ui = t(locale).notFound;
+---
+<BaseLayout locale={locale} title={ui.title} description={ui.body} alternates={{}} noindex>
+  <section class="sec" style="min-height:50vh"><div class="wrap narrow stack">
+    <h1 class="h2" style="font-size:clamp(40px,5vw,64px)">{ui.title}</h1>
+    <p class="lede">{ui.body}</p>
+    <div><a class="btn" href={pathFor('home', locale)}>{ui.back}</a></div>
+  </div></section>
+</BaseLayout>

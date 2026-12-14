@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { absoluteUrl } from '../lib/helpers';
+import { breadcrumbSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const label = locale === 'en' ? 'Meet the dentists' : 'Dentistas';
+const L = locale === 'en'
+  ? { title: `Meet the Dentists at ${site.clinic.name}`, description: 'Meet the dentists who plan and carry out treatment at our Playa del Carmen clinic, with qualifications and professional licence numbers.', h1: 'The dentists behind your treatment.', lede: 'Every patient knows who will treat them before they travel. Qualifications and professional licence numbers are listed in full.', quals: 'Qualifications', licence: 'Professional licence (cédula profesional)', langs: 'Languages', tbcQ: '[Qualifications supplied and verified by the clinic]', tbcL: '[Licence number supplied by the clinic]', verify: 'Mexican professional licences can be checked in the Registro Nacional de Profesionistas of the Secretaría de Educación Pública.' }
+  : { title: `Dentistas de ${site.clinic.name}`, description: 'Conoce a los dentistas que planean y realizan los tratamientos en nuestra clínica de Playa del Carmen, con su formación y cédula profesional.', h1: 'Los dentistas detrás de tu tratamiento.', lede: 'Todos nuestros pacientes saben quién los atenderá antes de viajar. La formación y la cédula profesional de cada dentista están publicadas.', quals: 'Formación', licence: 'Cédula profesional', langs: 'Idiomas', tbcQ: '[Formación proporcionada y verificada por la clínica]', tbcL: '[Cédula proporcionada por la clínica]', verify: 'Las cédulas profesionales se pueden consultar en el Registro Nacional de Profesionistas de la Secretaría de Educación Pública.' };
+const people = site.dentists.map((d) => ({ '@context': 'https://schema.org', '@type': 'Person', name: d.name, jobTitle: d.role[locale], worksFor: { '@id': absoluteUrl('/#clinic') } })).filter((p) => !p.name.includes('['));
+---
+<BaseLayout locale={locale} title={L.title} description={L.description} alternates={alternates} section="clinic" schema={[breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label, href: pathFor('dentists', locale) }]), ...people]}>
+  <PageHeader locale={locale} eyebrow={ui.nav.clinic} title={L.h1} lede={L.lede} crumbs={[{ label }]} />
+  <section class="sec">
+    <div class="wrap stack" style="gap:56px">
+      {site.dentists.map((d) => (
+        <article class="doc doc-lg" id={d.id}>
+          <Image class="photo" src={d.photo} alt={d.photoAlt[locale]} widths={[280, 560]} sizes="(max-width: 720px) 120px, 280px" />
+          <div class="stack" style="gap:14px">
+            <h2 class="h2" style="font-size:40px">{d.name}</h2>
+            <p class="lede" style="font-size:18px">{d.role[locale]}</p>
+            <p class="muted">{d.bio[locale]}</p>
+            <dl class="small" style="display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:8px 0 0">
+              <dt style="font-weight:600">{L.quals}</dt><dd style="margin:0">{d.qualifications.length ? d.qualifications.join('; ') : <span class="ph-tag">{L.tbcQ}</span>}</dd>
+              <dt style="font-weight:600">{L.licence}</dt><dd style="margin:0">{d.licence || <span class="ph-tag">{L.tbcL}</span>}</dd>
+              <dt style="font-weight:600">{L.langs}</dt><dd style="margin:0">{d.languages.join(', ')}</dd>
+            </dl>
+          </div>
+        </article>
+      ))}
+      <p class="small muted">{L.verify}</p>
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</BaseLayout>

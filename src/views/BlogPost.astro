@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, blogPostPath } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { treatments } from '../data/treatments';
+import { breadcrumbSchema } from '../data/schema';
+import { absoluteUrl, formatDate, isReal } from '../lib/helpers';
+import { postSlug, type Post } from '../lib/blog';
+export interface Props { locale: Locale; alternates: Partial<Record<Locale, string>>; post: Post }
+const { locale, alternates, post } = Astro.props;
+const ui = t(locale);
+const d = post.data;
+const { Content } = await render(post);
+const url = blogPostPath(postSlug(post), locale);
+const img = d.featuredImage ?? site.photos.clinic.src;
+const reviewed = d.clinicalReviewer && isReal(d.clinicalReviewer);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  inLanguage: locale === 'en' ? 'en' : 'es-MX',
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: (d.updatedAt ?? d.publishedAt).toISOString(),
+  author: { '@type': 'Organization', name: site.clinic.name },
+  publisher: { '@id': absoluteUrl('/#clinic') },
+  mainEntityOfPage: absoluteUrl(url),
+  ...(reviewed ? { reviewedBy: { '@type': 'Person', name: d.clinicalReviewer } } : {}),
+};
+---
+<BaseLayout locale={locale} title={d.title} description={d.description} alternates={alternates} section="blog" ogType="article" image={img.src}
+  schema={[article, breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: 'Blog', href: pathFor('blog', locale) }, { label: d.title, href: url }])]}>
+  <section class="phead">
+    <div class="wrap narrow">
+      <Breadcrumbs locale={locale} items={[{ label: 'Blog', href: pathFor('blog', locale) }, { label: d.title }]} />
+      <span class="cat">{d.category}</span>
+      <h1 style="margin-top:14px">{d.title}</h1>
+      <p class="lede" style="margin-top:20px">{d.description}</p>
+      <p class="meta" style="margin-top:22px">
+        {ui.blog.published} {formatDate(d.publishedAt, locale)}{d.updatedAt && <> · {ui.blog.updated} {formatDate(d.updatedAt, locale)}</>}
+        {' · '}{ui.blog.by} {d.author}
+        {' · '}{reviewed ? <>{ui.blog.reviewedBy} {d.clinicalReviewer}</> : ui.blog.pending}
+      </p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap article">
+      <div>
+        {d.demo && <p class="notice" role="note" style="margin-top:0">{ui.blog.demo}</p>}
+        {d.status !== 'published' && <p class="notice" role="note" style="margin-top:0">{locale === 'en' ? 'Draft in review. Visible on this preview only.' : 'Borrador en revisión. Solo visible en esta vista previa.'}</p>}
+        {!d.featuredImage && d.featuredImageUrl
+          ? <img class="photo" style="aspect-ratio:16/9;margin-bottom:40px" src={d.featuredImageUrl} alt={d.featuredImageAlt ?? ''} loading="lazy" />
+          : <Image class="photo" style="aspect-ratio:16/9;margin-bottom:40px" src={img} alt={d.featuredImageAlt ?? ''} widths={[640, 1000, 1400]} sizes="(max-width: 1080px) 100vw, 780px" />}
+        <div class="prose"><Content /></div>
+      </div>
+      <aside class="aside">
+        {d.relatedTreatments.length > 0 && <><h2>{ui.blog.related}</h2><div class="stack" style="gap:10px">{d.relatedTreatments.map((k) => <a class="tlink" href={pathFor(k, locale)}>{treatments[k][locale].name}</a>)}</div></>}
+        <a class="btn" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.cta}</a>
+        <WhatsAppLink locale={locale} class="btn btn-ghost" />
+        <a class="tlink" href={pathFor('blog', locale)}>{ui.blog.all}</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</BaseLayout>

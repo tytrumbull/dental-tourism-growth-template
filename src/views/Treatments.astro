@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import TreatmentGrid from '../components/TreatmentGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const c = {
+  en: {
+    title: 'Dental Treatments for International Patients',
+    description: 'Dental implants, All-on-4, All-on-6, porcelain veneers, crowns and full-mouth restoration in Playa del Carmen, planned around your travel.',
+    h1: 'Treatments planned around your trip.',
+    lede: 'We focus on restorative and cosmetic treatments that patients commonly travel for. Every plan starts with a video consultation and a written estimate.',
+    h2: 'Not sure which treatment you need?',
+    p: 'That is normal. Many patients come to us with a goal rather than a treatment name: eating comfortably again, replacing a denture, or feeling confident smiling. Your dentist will explain the options that fit your situation, including the more conservative ones.',
+  },
+  es: {
+    title: 'Tratamientos dentales para pacientes internacionales',
+    description: 'Implantes dentales, All-on-4, All-on-6, carillas de porcelana, coronas y rehabilitación oral completa en Playa del Carmen, planeados alrededor de tu viaje.',
+    h1: 'Tratamientos planeados alrededor de tu viaje.',
+    lede: 'Nos enfocamos en tratamientos restaurativos y estéticos por los que muchos pacientes viajan. Cada plan empieza con una videollamada y un presupuesto por escrito.',
+    h2: '¿No sabes qué tratamiento necesitas?',
+    p: 'Es normal. Muchos pacientes llegan con un objetivo más que con el nombre de un tratamiento: volver a comer con comodidad, dejar la dentadura removible o sonreír con confianza. Tu dentista te explicará las opciones que se ajustan a tu caso, incluidas las más conservadoras.',
+  },
+}[locale];
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="treatments" schema={[breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: ui.nav.treatments, href: pathFor('treatments', locale) }])]}>
+  <PageHeader locale={locale} eyebrow={ui.nav.treatments} title={c.h1} lede={c.lede} crumbs={[{ label: ui.nav.treatments }]} />
+  <section class="sec"><div class="wrap"><TreatmentGrid locale={locale} /></div></section>
+  <section class="sec sec-sage"><div class="wrap narrow"><h2 class="h2">{c.h2}</h2><p class="lede" style="margin-top:20px">{c.p}</p></div></section>
+  <CtaBand locale={locale} />
+</BaseLayout>

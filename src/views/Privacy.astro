@@ -1,0 +1,62 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { isReal } from '../lib/helpers';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const name = isReal(site.clinic.legalName) ? site.clinic.legalName : site.clinic.legalName;
+const email = isReal(site.compliance.privacyOfficerEmail) ? site.compliance.privacyOfficerEmail : locale === 'en' ? '[privacy contact email]' : '[correo de privacidad]';
+const a = site.clinic.address;
+const addr = `${a.street}, ${a.city}, ${a.region}, ${a.countryName[locale]}`;
+---
+<BaseLayout locale={locale} title={locale === 'en' ? 'Privacy Notice' : 'Aviso de privacidad'} description={locale === 'en' ? `How ${site.clinic.name} collects and uses personal information submitted through this website.` : `Cómo ${site.clinic.name} recaba y usa los datos personales que se envían a través de este sitio.`} alternates={alternates}>
+  <PageHeader locale={locale} title={locale === 'en' ? 'Privacy notice' : 'Aviso de privacidad'} crumbs={[{ label: locale === 'en' ? 'Privacy notice' : 'Aviso de privacidad' }]} />
+  <section class="sec">
+    <div class="wrap narrow prose">
+      <p class="notice" role="note">{locale === 'en'
+        ? 'Template for demonstration. This notice must be reviewed and completed by a qualified Mexican privacy lawyer before the site is used by a real clinic, to meet the applicable Mexican data protection law and any U.S. or Canadian requirements that apply to the clinic’s patients.'
+        : 'Plantilla de demostración. Este aviso debe ser revisado y completado por un abogado especialista en protección de datos en México antes de que una clínica real use el sitio, conforme a la legislación mexicana aplicable y a cualquier requisito de Estados Unidos o Canadá que aplique a sus pacientes.'}</p>
+      {locale === 'en' ? (
+        <>
+          <h2>Who is responsible for your data</h2>
+          <p>{name} ("{site.clinic.name}"), with address at {addr}, is responsible for the personal data you provide through this website.</p>
+          <h2>What we collect through this website</h2>
+          <ul><li>Contact details you submit: name, email, phone or WhatsApp number, country.</li><li>Your treatment interest and preferred travel dates.</li><li>Technical and attribution data: pages visited, referring website, campaign parameters and advertising click identifiers.</li></ul>
+          <p><strong>We do not ask for medical records, X-rays or health information through this website.</strong> If clinical information is needed to plan your treatment, we will request it separately through a secure channel and with your express consent, as sensitive personal data.</p>
+          <h2>Why we use it</h2>
+          <p>Primary purposes: to respond to your enquiry, schedule consultations, prepare a treatment plan and estimate, and coordinate your visit.</p>
+          <p>Secondary purposes: to measure which advertising and content brings patients to us. You can object to secondary purposes at any time by writing to {email}.</p>
+          <h2>Who we share it with</h2>
+          <p>Service providers that help us operate: our patient-management and scheduling platform, website hosting, and analytics and advertising tools, which receive only anonymous usage data. [List of providers and international transfers to be completed.]</p>
+          <h2>Your rights</h2>
+          <p>You may access, rectify, cancel or object to the use of your personal data (ARCO rights), and withdraw your consent, by writing to {email}. [Procedure, response times and identification requirements to be completed.]</p>
+          <h2>Cookies and similar technologies</h2>
+          <p>This website stores campaign information in your browser so we can understand how visitors find us. When analytics or advertising tools are enabled, they may set cookies. You can clear or block these in your browser settings.</p>
+          <h2>Changes to this notice</h2>
+          <p>We will publish any changes on this page. Last updated: [date].</p>
+        </>
+      ) : (
+        <>
+          <h2>Responsable de tus datos</h2>
+          <p>{name} ("{site.clinic.name}"), con domicilio en {addr}, es responsable de los datos personales que proporcionas a través de este sitio.</p>
+          <h2>Datos que recabamos en este sitio</h2>
+          <ul><li>Datos de contacto que envías: nombre, correo, teléfono o WhatsApp, país.</li><li>El tratamiento que te interesa y tus fechas tentativas de viaje.</li><li>Datos técnicos y de atribución: páginas visitadas, sitio de procedencia, parámetros de campaña e identificadores de clic de publicidad.</li></ul>
+          <p><strong>No solicitamos expedientes, radiografías ni información de salud a través de este sitio.</strong> Si se necesita información clínica para planear tu tratamiento, la pediremos por separado mediante un canal seguro y con tu consentimiento expreso, como datos personales sensibles.</p>
+          <h2>Para qué los usamos</h2>
+          <p>Finalidades primarias: responder tu solicitud, agendar consultas, preparar un plan y presupuesto, y coordinar tu visita.</p>
+          <p>Finalidades secundarias: medir qué publicidad y contenidos nos traen pacientes. Puedes oponerte a las finalidades secundarias en cualquier momento escribiendo a {email}.</p>
+          <h2>Con quién los compartimos</h2>
+          <p>Proveedores que nos ayudan a operar: plataforma de gestión de pacientes y agenda, alojamiento del sitio y herramientas de analítica y publicidad, que solo reciben datos de uso anónimos. [Lista de proveedores y transferencias internacionales por completar.]</p>
+          <h2>Tus derechos</h2>
+          <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación u oposición (derechos ARCO) y revocar tu consentimiento escribiendo a {email}. [Procedimiento, plazos de respuesta y requisitos de identificación por completar.]</p>
+          <h2>Cookies y tecnologías similares</h2>
+          <p>Este sitio guarda información de campañas en tu navegador para entender cómo nos encuentran los visitantes. Cuando se activan herramientas de analítica o publicidad, estas pueden usar cookies. Puedes borrarlas o bloquearlas desde la configuración de tu navegador.</p>
+          <h2>Cambios a este aviso</h2>
+          <p>Publicaremos cualquier cambio en esta página. Última actualización: [fecha].</p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, blogPostPath } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getPosts, postSlug } from '../lib/blog';
+import { formatDate } from '../lib/helpers';
+import { breadcrumbSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const posts = await getPosts(locale);
+const c = locale === 'en'
+  ? { title: 'Dental Tourism Blog', description: 'Guides on dental implants, veneers, costs and planning dental treatment in Playa del Carmen, Mexico.', h1: 'Guides and articles.', lede: 'Practical, clinically reviewed guides for patients considering treatment in Mexico.' }
+  : { title: 'Blog de turismo dental', description: 'Guías sobre implantes, carillas, costos y cómo planear un tratamiento dental en Playa del Carmen.', h1: 'Guías y artículos.', lede: 'Guías prácticas, con revisión clínica, para pacientes que consideran atenderse en México.' };
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="blog" schema={[breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: 'Blog', href: pathFor('blog', locale) }])]}>
+  <PageHeader locale={locale} eyebrow="Blog" title={c.h1} lede={c.lede} crumbs={[{ label: 'Blog' }]} />
+  <section class="sec">
+    <div class="wrap posts">
+      {posts.map((p) => (
+        <article class="post-card">
+          <a href={blogPostPath(postSlug(p), locale)} tabindex="-1" aria-hidden="true">
+            {p.data.featuredImage
+              ? <Image class="photo" src={p.data.featuredImage} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" />
+              : <Image class="photo" src={site.photos.clinic.src} alt="" widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" />}
+          </a>
+          <span class="cat">{p.data.category}</span>
+          <h2><a href={blogPostPath(postSlug(p), locale)}>{p.data.title}</a></h2>
+          <p class="muted">{p.data.description}</p>
+          <p class="meta">{formatDate(p.data.publishedAt, locale)}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</BaseLayout>

@@ -1,0 +1,6 @@
+---
+/** HighLevel External Tracking script (Settings → External Tracking). Loads only when configured. */
+import site from '../../config/site.config';
+const { src, trackingId } = site.ghl.externalTracking;
+---
+{src && trackingId && <script is:inline src={src} data-tracking-id={trackingId} async></script>}

@@ -1,0 +1,47 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, otherLocale } from '../i18n/routes';
+import PhoneLink from './PhoneLink.astro';
+import Icon from './Icon.astro';
+export interface Props { locale: Locale; alternates: Partial<Record<Locale, string>>; section?: string }
+const { locale, alternates, section } = Astro.props;
+const ui = t(locale);
+const other = otherLocale(locale);
+const otherHref = alternates[other] ?? pathFor('home', other);
+const links = [
+  { key: 'treatments', href: pathFor('treatments', locale), label: ui.nav.treatments },
+  { key: 'costs', href: pathFor('costs', locale), label: ui.nav.costs },
+  { key: 'trip', href: pathFor('plan-trip', locale), label: ui.nav.trip },
+  { key: 'clinic', href: pathFor('about', locale), label: ui.nav.clinic },
+  { key: 'faq', href: pathFor('faq', locale), label: ui.nav.faq },
+];
+const contactHref = `${pathFor('contact', locale)}#consultation`;
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href={pathFor('home', locale)} aria-label={`${site.clinic.name}, ${ui.home}`}><b>{site.clinic.name}</b><span>{site.clinic.wordmarkSub}</span></a>
+    <nav class="nav" aria-label={locale === 'en' ? 'Main' : 'Principal'}>
+      {links.map((l) => <a href={l.href} aria-current={section === l.key ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="hdr-r">
+      <div class="langs" role="group" aria-label={ui.language}>
+        {locale === 'en'
+          ? <><span aria-current="true" lang="en">EN</span><a href={otherHref} hreflang="es" lang="es" aria-label="Español">ES</a></>
+          : <><a href={otherHref} hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true" lang="es">ES</span></>}
+      </div>
+      <PhoneLink locale={locale} class="hdr-phone" icon />
+      <a class="btn btn-sm hdr-cta" href={contactHref} data-cta>{ui.cta}</a>
+      <button type="button" class="menu-btn" aria-controls="mobile-nav" aria-expanded="false" aria-label={ui.menuOpen} data-menu-toggle data-label-open={ui.menuOpen} data-label-close={ui.menuClose}><Icon name="menu" size={24} /></button>
+    </div>
+  </div>
+  <div class="mnav" id="mobile-nav" data-open="false">
+    <div class="wrap">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={pathFor('blog', locale)}>{ui.nav.blog}</a>
+      <a href={pathFor('contact', locale)}>{ui.nav.contact}</a>
+      <a class="btn" href={contactHref} data-cta>{ui.cta}</a>
+    </div>
+  </div>
+</header>

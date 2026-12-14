@@ -1,0 +1,17 @@
+---
+/** Embedded GoHighLevel booking calendar. Placeholder until an ID is set. */
+import site from '../../config/site.config';
+import type { Locale } from '../../config/types';
+import { t } from '../../i18n/ui';
+export interface Props { locale: Locale }
+const { locale } = Astro.props;
+const id = site.ghl.calendars.consultation[locale] || site.ghl.calendars.consultation.en;
+const src = id ? `${site.ghl.embedBaseUrl}/widget/booking/${id}` : '';
+const ui = t(locale).form;
+---
+{src
+  ? <>
+      <iframe class="ghl-frame" data-ghl-src={src} id={`${id}_booking`} title={ui.calendarTitle} style="min-height:720px" scrolling="no" loading="lazy"></iframe>
+      <script is:inline src={site.ghl.embedScriptSrc} async></script>
+    </>
+  : <div class="placeholder" role="note"><strong>{ui.calendarTitle}</strong>{ui.calendarPlaceholder}</div>}

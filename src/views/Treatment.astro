@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import site from '../config/site.config';
+import type { Locale, TreatmentKey } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import { treatments } from '../data/treatments';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FaqList from '../components/FaqList.astro';
+import TreatmentGrid from '../components/TreatmentGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { breadcrumbSchema, faqSchema, procedureSchema } from '../data/schema';
+import { formatUSD } from '../lib/helpers';
+
+export interface Props { locale: Locale; alternates: Record<Locale, string>; treatment: TreatmentKey }
+const { locale, alternates, treatment } = Astro.props;
+const ui = t(locale);
+const c = treatments[treatment][locale];
+const cfg = site.treatments[treatment];
+const L = locale === 'en'
+  ? { eyebrow: 'Treatment', trips: 'Typical trips', stay: 'Time in Playa', total: 'Overall timeline', price: 'Estimated from', goodFor: 'Who it can help', process: 'How treatment works', recovery: 'Recovery and aftercare', faq: 'Questions about', other: 'Other treatments', note: 'Every case is different. Timelines and suitability are confirmed by your dentist after assessment.', asideH: 'Get your personal estimate', asideP: 'A written plan and itemized estimate before you book travel.', anesthesia: 'Comfort' }
+  : { eyebrow: 'Tratamiento', trips: 'Viajes habituales', stay: 'Estancia en Playa', total: 'Duración total', price: 'Desde', goodFor: 'A quién puede ayudar', process: 'Cómo funciona el tratamiento', recovery: 'Recuperación y cuidados', faq: 'Preguntas sobre', other: 'Otros tratamientos', note: 'Cada caso es distinto. Los tiempos y la indicación los confirma tu dentista después de la valoración.', asideH: 'Solicita tu presupuesto', asideP: 'Un plan por escrito y un presupuesto desglosado antes de reservar tu viaje.', anesthesia: 'Comodidad' };
+const crumbs = [{ label: t(locale).nav.treatments, href: pathFor('treatments', locale) }, { label: c.name }];
+const photo = treatment === 'dental-implants' || treatment.startsWith('all-on') ? site.photos.procedure : site.photos.clinic;
+const price = cfg.priceFromUSD != null ? `${formatUSD(cfg.priceFromUSD, locale)} (${cfg.priceUnit[locale]})` : `${ui.tbc} (${cfg.priceUnit[locale]})`;
+---
+<BaseLayout locale={locale} title={c.metaTitle} description={c.metaDescription} alternates={alternates} section="treatments"
+  schema={[
+    breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: ui.nav.treatments, href: pathFor('treatments', locale) }, { label: c.name, href: pathFor(treatment, locale) }]),
+    procedureSchema(c.name, c.lede, pathFor(treatment, locale)),
+    faqSchema(c.faqs),
+  ]}>
+  <PageHeader locale={locale} eyebrow={L.eyebrow} title={c.name} lede={c.lede} crumbs={crumbs}>
+    <div class="keyfacts">
+      <div><span>{L.trips}</span><b>{c.trips}</b></div>
+      <div><span>{L.stay}</span><b>{c.stay}</b></div>
+      <div><span>{L.total}</span><b>{c.duration}</b></div>
+      <div><span>{L.price}</span><b>{price}</b></div>
+    </div>
+  </PageHeader>
+
+  <section class="sec">
+    <div class="wrap article">
+      <div class="prose">
+        {c.overview.map((para) => <p>{para}</p>)}
+        <Image class="photo" style="aspect-ratio:16/9;margin-top:2em" src={photo.src} alt={photo.alt[locale]} widths={[640, 1000, 1400]} sizes="(max-width: 1080px) 100vw, 780px" />
+        <h2>{L.goodFor}</h2>
+        <ul>{c.goodFor.map((g) => <li>{g}</li>)}</ul>
+        <h2>{L.process}</h2>
+        <ol>{c.process.map((s) => <li><strong>{s.h}.</strong> {s.p}</li>)}</ol>
+        <p><strong>{L.anesthesia}:</strong> {c.anesthesia}.</p>
+        <h2>{L.recovery}</h2>
+        <ul>{c.recovery.map((r) => <li>{r}</li>)}</ul>
+        <blockquote>{L.note}</blockquote>
+      </div>
+      <aside class="aside">
+        <h2>{L.asideH}</h2>
+        <p class="muted small">{L.asideP}</p>
+        <a class="btn" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.cta}</a>
+        <WhatsAppLink locale={locale} class="btn btn-ghost" />
+        <a class="tlink" href={pathFor('costs', locale)}>{ui.nav.costs}</a>
+      </aside>
+    </div>
+  </section>
+
+  {c.faqs.length > 0 && (
+    <section class="sec sec-sage">
+      <div class="wrap faq-wrap">
+        <div><h2 class="h2">{L.faq} {c.name.toLowerCase().startsWith('all-on') ? c.name : c.name.toLowerCase()}</h2></div>
+        <FaqList items={c.faqs} />
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{L.other}</h2></div>
+      <TreatmentGrid locale={locale} exclude={treatment} />
+    </div>
+  </section>
+  <CtaBand locale={locale} />
+</BaseLayout>

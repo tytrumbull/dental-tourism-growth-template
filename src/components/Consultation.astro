@@ -1,0 +1,36 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { isReal } from '../lib/helpers';
+import GhlForm from './integrations/GhlForm.astro';
+import PhoneLink from './PhoneLink.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+export interface Props { locale: Locale; title?: string; headingLevel?: 'h1' | 'h2' }
+const { locale, headingLevel = 'h2' } = Astro.props;
+const ui = t(locale).form;
+const title = Astro.props.title ?? ui.title;
+const Heading = headingLevel;
+const a = site.clinic.address;
+const address = [a.street, a.city, a.region, a.countryName[locale]].filter((x) => x && !x.startsWith('[')).join(', ');
+---
+<section class="sec sec-sage" id="consultation">
+  <div class="wrap form-wrap">
+    <div class="form-card">
+      <span class="eyebrow">{locale === 'en' ? 'Consultation' : 'Consulta'}</span>
+      <Heading class="h2" style="margin-bottom:14px">{title}</Heading>
+      <p class="muted">{ui.intro}</p>
+      <p class="notice">{ui.notice}</p>
+      <GhlForm locale={locale} />
+    </div>
+    <aside>
+      <h2 style="font-size:32px">{ui.orTalk}</h2>
+      <div class="contact-list">
+        <div><span class="k">{t(locale).callUs}</span><PhoneLink locale={locale} /></div>
+        <div><span class="k">WhatsApp</span><WhatsAppLink locale={locale} /></div>
+        <div><span class="k">{ui.address}</span><p>{isReal(a.street) ? address : `[${locale === 'en' ? 'Clinic address' : 'Dirección de la clínica'}], ${address}`}</p></div>
+        <div><span class="k">{ui.hours}</span><p>{site.clinic.hours[locale]}</p></div>
+      </div>
+    </aside>
+  </div>
+</section>

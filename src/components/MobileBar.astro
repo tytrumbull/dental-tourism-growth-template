@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import PhoneLink from './PhoneLink.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+export interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+---
+<nav class="mbar" aria-label={ui.quickContact}>
+  <PhoneLink locale={locale} icon label={ui.call} />
+  <WhatsAppLink locale={locale} icon label="WhatsApp" />
+  <a class="go" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.ctaShort}</a>
+</nav>

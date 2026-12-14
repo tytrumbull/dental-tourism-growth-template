@@ -1,0 +1,27 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Consultation from '../components/Consultation.astro';
+import GhlCalendar from '../components/integrations/GhlCalendar.astro';
+import { breadcrumbSchema, clinicSchema } from '../data/schema';
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const c = locale === 'en'
+  ? { label: 'Contact', title: 'Contact and Consultations', description: `Request a consultation with ${site.clinic.name} in Playa del Carmen by form, phone or WhatsApp, or book a video consultation.`, h1: 'Contact and consultations.', lede: 'Request a consultation, book a video call or reach us by phone or WhatsApp. A coordinator replies within one business day.', book: 'Prefer to pick a time?' }
+  : { label: 'Contacto', title: 'Contacto y consultas', description: `Solicita una consulta con ${site.clinic.name} en Playa del Carmen por formulario, teléfono o WhatsApp, o agenda una videollamada.`, h1: 'Contacto y consultas.', lede: 'Solicita una consulta, agenda una videollamada o escríbenos por teléfono o WhatsApp. Un coordinador te responde en un día hábil.', book: '¿Prefieres elegir un horario?' };
+---
+<BaseLayout locale={locale} title={c.title} description={c.description} alternates={alternates} section="contact" schema={[clinicSchema(locale), breadcrumbSchema([{ label: ui.home, href: pathFor('home', locale) }, { label: c.label, href: pathFor('contact', locale) }])]}>
+  <PageHeader locale={locale} title={c.h1} lede={c.lede} crumbs={[{ label: c.label }]} />
+  <Consultation locale={locale} />
+  <section class="sec" id="book">
+    <div class="wrap narrow">
+      <h2 class="h2" style="margin-bottom:24px">{c.book}</h2>
+      <GhlCalendar locale={locale} />
+    </div>
+  </section>
+</BaseLayout>

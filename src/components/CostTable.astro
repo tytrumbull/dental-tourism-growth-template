@@ -1,0 +1,36 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, treatmentKeys } from '../i18n/routes';
+import { treatments } from '../data/treatments';
+import { formatUSD } from '../lib/helpers';
+export interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+const cols = locale === 'en'
+  ? ['Treatment', 'Estimated from (USD)', 'Typical trips', 'Time in Playa']
+  : ['Tratamiento', 'Desde (USD)', 'Viajes habituales', 'Estancia en Playa'];
+const rows = treatmentKeys.filter((k) => site.treatments[k].enabled).map((k) => ({
+  key: k,
+  name: treatments[k][locale].name,
+  unit: site.treatments[k].priceUnit[locale],
+  price: site.treatments[k].priceFromUSD,
+  trips: treatments[k][locale].trips,
+  stay: treatments[k][locale].stay,
+}));
+---
+<table class="ctable">
+  <caption class="sr-only">{locale === 'en' ? 'Typical structure and estimated starting prices by treatment' : 'Estructura habitual y precios estimados por tratamiento'}</caption>
+  <thead><tr>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <td><a href={pathFor(r.key, locale)}>{r.name}</a><small style="display:block;font-family:var(--font-body);font-size:13px;color:var(--c-muted);margin-top:4px">{r.unit}</small></td>
+        <td class="price" data-l={cols[1]}>{r.price != null ? <>{ui.from} {formatUSD(r.price, locale)}</> : <>$ ——<small>{ui.tbc}</small></>}</td>
+        <td data-l={cols[2]}>{r.trips}</td>
+        <td data-l={cols[3]}>{r.stay}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,23 @@
+---
+/**
+ * Embedded GoHighLevel form. Set the form ID per language in site.config.ts
+ * (ghl.forms.consultation.en / .es). Until then a labelled placeholder shows
+ * and no data is collected. Attribution parameters (UTM, gclid, etc.) are
+ * appended to the iframe URL by src/scripts/site.ts.
+ */
+import site from '../../config/site.config';
+import type { Locale } from '../../config/types';
+import { t } from '../../i18n/ui';
+export interface Props { locale: Locale; form?: 'consultation' }
+const { locale, form = 'consultation' } = Astro.props;
+const cfg = site.ghl.forms[form];
+const id = cfg[locale] || cfg.en;
+const src = id ? `${site.ghl.embedBaseUrl}/widget/form/${id}` : '';
+const ui = t(locale).form;
+---
+{src
+  ? <>
+      <iframe class="ghl-frame" data-ghl-src={src} id={`inline-${id}`} title={ui.title} style={`height:${cfg.height}px`} data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name={ui.title} data-height={String(cfg.height)} data-form-id={id} loading="lazy"></iframe>
+      <script is:inline src={site.ghl.embedScriptSrc} async></script>
+    </>
+  : <div class="placeholder" role="note"><strong>{ui.placeholderTitle}</strong>{ui.placeholderBody}</div>}

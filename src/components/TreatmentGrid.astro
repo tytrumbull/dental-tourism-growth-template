@@ -1,0 +1,19 @@
+---
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor, treatmentKeys } from '../i18n/routes';
+import { treatments } from '../data/treatments';
+export interface Props { locale: Locale; exclude?: string }
+const { locale, exclude } = Astro.props;
+const keys = treatmentKeys.filter((k) => site.treatments[k].enabled && k !== exclude);
+---
+<div class="tr-grid">
+  {keys.map((k) => (
+    <article class="tr">
+      <h3><a href={pathFor(k, locale)}>{treatments[k][locale].name}</a></h3>
+      <p>{treatments[k][locale].short}</p>
+      <div><a class="tlink" href={pathFor(k, locale)} aria-label={`${t(locale).learnMore}: ${treatments[k][locale].name}`}>{t(locale).learnMore}</a></div>
+    </article>
+  ))}
+</div>

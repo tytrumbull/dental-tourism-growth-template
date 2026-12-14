@@ -1,0 +1,15 @@
+---
+import type { Locale } from '../config/types';
+import Breadcrumbs from './Breadcrumbs.astro';
+export interface Props { locale: Locale; eyebrow?: string; title: string; lede?: string; crumbs: { label: string; href?: string }[] }
+const { locale, eyebrow, title, lede, crumbs } = Astro.props;
+---
+<section class="phead">
+  <div class="wrap">
+    <Breadcrumbs locale={locale} items={crumbs} />
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>

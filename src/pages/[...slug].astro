@@ -1,0 +1,77 @@
+---
+/**
+ * Single router for every page in both languages. URLs come from
+ * src/i18n/routes.ts; content and layout come from src/views.
+ */
+import type { Locale, TreatmentKey } from '../config/types';
+import site from '../config/site.config';
+import { routes, pathFor, blogPostPath, treatmentKeys, type PageKey } from '../i18n/routes';
+import { getPosts, getTranslation, postSlug, type Post } from '../lib/blog';
+import Home from '../views/Home.astro';
+import About from '../views/About.astro';
+import Dentists from '../views/Dentists.astro';
+import Treatments from '../views/Treatments.astro';
+import Treatment from '../views/Treatment.astro';
+import Costs from '../views/Costs.astro';
+import Guide from '../views/Guide.astro';
+import Faq from '../views/Faq.astro';
+import Contact from '../views/Contact.astro';
+import Privacy from '../views/Privacy.astro';
+import Utility from '../views/Utility.astro';
+import BlogIndex from '../views/BlogIndex.astro';
+import BlogPost from '../views/BlogPost.astro';
+
+export async function getStaticPaths() {
+  const toParam = (path: string) => path.replace(/^\/|\/$/g, '') || undefined;
+  const locales: Locale[] = ['en', 'es'];
+  const pages = (Object.keys(routes) as PageKey[])
+    .filter((key) => !(treatmentKeys as string[]).includes(key) || site.treatments[key as TreatmentKey].enabled)
+    .flatMap((key) => {
+      const alternates = { en: pathFor(key, 'en'), es: pathFor(key, 'es') };
+      return locales.map((locale) => ({ params: { slug: toParam(alternates[locale]) }, props: { kind: 'page' as const, key, locale, alternates } }));
+    });
+  const posts = await getPosts();
+  const postPaths = await Promise.all(
+    posts.map(async (post) => {
+      const locale = post.data.lang as Locale;
+      const tr = await getTranslation(post);
+      const alternates: Partial<Record<Locale, string>> = { [locale]: blogPostPath(postSlug(post), locale) };
+      if (tr) alternates[tr.data.lang as Locale] = blogPostPath(postSlug(tr), tr.data.lang as Locale);
+      return { params: { slug: toParam(alternates[locale]!) }, props: { kind: 'post' as const, post, locale, alternates } };
+    }),
+  );
+  return [...pages, ...postPaths];
+}
+
+type PageProps = { kind: 'page'; key: PageKey; locale: Locale; alternates: Record<Locale, string> };
+type PostProps = { kind: 'post'; post: Post; locale: Locale; alternates: Partial<Record<Locale, string>> };
+const props = Astro.props as PageProps | PostProps;
+const isTreatment = (k: PageKey): k is TreatmentKey => (treatmentKeys as string[]).includes(k);
+---
+{props.kind === 'post' ? (
+  <BlogPost locale={props.locale} alternates={props.alternates} post={props.post} />
+) : props.key === 'home' ? (
+  <Home locale={props.locale} alternates={props.alternates} />
+) : props.key === 'about' ? (
+  <About locale={props.locale} alternates={props.alternates} />
+) : props.key === 'dentists' ? (
+  <Dentists locale={props.locale} alternates={props.alternates} />
+) : props.key === 'treatments' ? (
+  <Treatments locale={props.locale} alternates={props.alternates} />
+) : isTreatment(props.key) ? (
+  <Treatment locale={props.locale} alternates={props.alternates} treatment={props.key} />
+) : props.key === 'costs' ? (
+  <Costs locale={props.locale} alternates={props.alternates} />
+) : props.key === 'dental-tourism' || props.key === 'plan-trip' ? (
+  <Guide locale={props.locale} alternates={props.alternates} page={props.key} />
+) : props.key === 'faq' ? (
+  <Faq locale={props.locale} alternates={props.alternates} />
+) : props.key === 'contact' ? (
+  <Contact locale={props.locale} alternates={props.alternates} />
+) : props.key === 'privacy' ? (
+  <Privacy locale={props.locale} alternates={props.alternates} />
+) : props.key === 'thank-you' || props.key === 'booking-confirmed' ? (
+  <Utility locale={props.locale} alternates={props.alternates} page={props.key} />
+) : props.key === 'blog' ? (
+  <BlogIndex locale={props.locale} alternates={props.alternates} />
+) : null}

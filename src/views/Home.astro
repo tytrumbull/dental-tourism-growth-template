@@ -1,0 +1,305 @@
+---
+import { Image } from 'astro:assets';
+import site from '../config/site.config';
+import type { Locale } from '../config/types';
+import { t } from '../i18n/ui';
+import { pathFor } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TreatmentGrid from '../components/TreatmentGrid.astro';
+import CostTable from '../components/CostTable.astro';
+import FaqList from '../components/FaqList.astro';
+import Consultation from '../components/Consultation.astro';
+import Icon from '../components/Icon.astro';
+import { homeFaqs } from '../data/faqs';
+import { clinicSchema, websiteSchema, faqSchema } from '../data/schema';
+
+export interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+const p = site.photos;
+
+const copy = {
+  en: {
+    title: 'Dental Care in Playa del Carmen for U.S. and Canadian Patients',
+    description: 'Dental implants, All-on-4, veneers and crowns in Playa del Carmen, Mexico, with written treatment plans, itemized USD estimates and a bilingual patient coordinator.',
+    eyebrow: 'Dental care for international patients',
+    h1a: 'Your new smile starts in the ',
+    h1b: 'Riviera Maya.',
+    sub: 'Personalized dental care, careful treatment planning and a warm welcome for patients from the United States and Canada.',
+    cta2: 'See treatment costs',
+    note: 'Video consultation and a written estimate before you book any travel.',
+    trust: [
+      { h: 'A written plan before you fly', p: 'Your dentist reviews your case and sends a treatment plan you can take home and compare.' },
+      { h: 'Itemized estimates in USD', p: 'Every procedure, material and visit listed, so you plan around real numbers.' },
+      { h: 'One bilingual coordinator', p: 'A single English-speaking contact from your first message to your follow-up.' },
+      { h: 'Care that continues at home', p: 'Scheduled check-ins after you return, and clear next steps if you need us.' },
+    ],
+    introEye: 'Dental care in Mexico',
+    introH: 'Thoughtful dentistry, a short flight from home.',
+    intro: [
+      'Every year, many Americans and Canadians travel to Mexico for dental treatment. The appeal is simple: experienced dentists, modern clinics and fees that are often considerably lower than at home.',
+      'Playa del Carmen adds something more. Appointments are paced around your comfort, and recovery happens a few minutes from the Caribbean.',
+      'We will be honest about what is right for you, including when treatment closer to home makes more sense.',
+    ],
+    introLink: 'Is dental tourism in Mexico right for you?',
+    trEye: 'Treatments',
+    trH: 'Restorative and cosmetic dentistry, planned around your trip.',
+    clEye: 'Our clinic',
+    clH: 'A calm, modern studio in the heart of Playa del Carmen.',
+    clP: `${site.clinic.name} is designed for patients who travel to see us: private treatment rooms, digital treatment planning and a team that works in English and Spanish.`,
+    clLink: 'Meet the dentists',
+    tsEye: 'Patient trust',
+    tsH: 'Judge us on the details.',
+    revH: 'Verified patient reviews',
+    revP: 'Read what patients say in their own words, on platforms we do not control.',
+    revTag: '[Live Google reviews connect here at launch]',
+    logo: '[Accreditation logo]',
+    standards: [
+      { h: 'Credentials shown in full', p: "Each dentist's qualifications and professional licence appear on their profile." },
+      { h: 'No pressure, no upselling', p: 'Your plan includes only what your dentist recommends, with alternatives where they exist.' },
+      { h: 'Your records stay private', p: 'We request clinical records only through a secure channel, never by web form or WhatsApp.' },
+      { h: 'Plain answers on risk', p: 'Your dentist explains the limits of each option, not just the benefits.' },
+    ],
+    coEye: 'Treatment costs',
+    coH: 'Clear estimates before you commit.',
+    coP: 'Fees depend on your diagnosis, materials and number of visits. This is how treatment is usually structured; your personal estimate is itemized in US dollars.',
+    coCta: 'See full cost guide',
+    coNote: 'Timelines are typical examples; your dentist confirms the timing for your case. Prices show "To be confirmed" until the clinic supplies verified fees.',
+    jEye: 'How it works',
+    jH: 'Your journey, step by step.',
+    steps: [
+      { h: 'Tell us your goals', p: 'Send a short consultation request. No medical records needed at this stage.' },
+      { h: 'Meet your dentist online', p: 'A video consultation to discuss options, timing and what to expect.' },
+      { h: 'Receive your plan', p: 'A written treatment plan and itemized estimate, with no obligation.' },
+      { h: 'Treatment in Playa', p: 'Your coordinator schedules appointments around your stay and checks in daily.' },
+      { h: 'Aftercare at home', p: 'Follow-up calls after you return, and a clear plan for any next visit.' },
+    ],
+    tvEye: 'Plan your trip',
+    tvH: 'Getting here is the easy part.',
+    facts: [
+      { h: 'Fly into Cancún (CUN)', p: 'Cancún International Airport has direct flights from many U.S. and Canadian cities.' },
+      { h: 'About an hour to Playa', p: 'The coastal drive south takes roughly 45 to 60 minutes. Your coordinator can suggest transfer options.' },
+      { h: 'Stay close to the clinic', p: 'We share hotels and rentals within walking distance, from simple to boutique.' },
+      { h: 'Plan time to rest', p: 'Some treatments need quiet recovery days. We will tell you which activities to postpone, and when the sea is yours again.' },
+    ],
+    tvLink: 'Read the trip planning guide',
+    fqEye: 'Questions',
+    fqH: 'Frequently asked questions.',
+    fqP: 'Still unsure? Ask us anything during your video consultation.',
+    fqLink: 'All questions',
+  },
+  es: {
+    title: 'Atención dental en Playa del Carmen',
+    description: 'Implantes dentales, All-on-4, carillas y coronas en Playa del Carmen, con planes de tratamiento por escrito, presupuestos desglosados y atención en español e inglés.',
+    eyebrow: 'Atención dental para pacientes internacionales',
+    h1a: 'Tu nueva sonrisa empieza en la ',
+    h1b: 'Riviera Maya.',
+    sub: 'Atención dental personalizada, planes de tratamiento cuidadosos y una bienvenida cálida, vengas de donde vengas.',
+    cta2: 'Ver costos',
+    note: 'Consulta por videollamada y presupuesto por escrito antes de reservar tu viaje.',
+    trust: [
+      { h: 'Un plan por escrito antes de viajar', p: 'Tu dentista revisa tu caso y te envía un plan de tratamiento que puedes llevarte y comparar.' },
+      { h: 'Presupuestos desglosados', p: 'Cada procedimiento, material y cita por separado, para que planees con cifras reales.' },
+      { h: 'Un coordinador bilingüe', p: 'Una sola persona de contacto, desde tu primer mensaje hasta el seguimiento.' },
+      { h: 'Atención que sigue en casa', p: 'Seguimiento programado después de tu regreso y pasos claros si nos necesitas.' },
+    ],
+    introEye: 'Turismo dental en México',
+    introH: 'Odontología cuidadosa, a un vuelo corto de casa.',
+    intro: [
+      'Cada año, muchos estadounidenses y canadienses viajan a México para atenderse los dientes. La razón es sencilla: dentistas con experiencia, clínicas modernas y honorarios que suelen ser bastante más bajos que en su país.',
+      'Playa del Carmen suma algo más: las citas se organizan a tu ritmo y la recuperación sucede a unos minutos del Caribe.',
+      'Te diremos con honestidad qué te conviene, incluso cuando lo mejor sea atenderte cerca de casa.',
+    ],
+    introLink: '¿El turismo dental en México es para ti?',
+    trEye: 'Tratamientos',
+    trH: 'Odontología restaurativa y estética, planeada alrededor de tu viaje.',
+    clEye: 'La clínica',
+    clH: 'Un estudio tranquilo y moderno en el corazón de Playa del Carmen.',
+    clP: `${site.clinic.name} está pensado para pacientes que viajan para vernos: consultorios privados, planeación digital del tratamiento y un equipo que trabaja en español e inglés.`,
+    clLink: 'Conoce a los dentistas',
+    tsEye: 'Confianza',
+    tsH: 'Júzganos por los detalles.',
+    revH: 'Opiniones verificadas de pacientes',
+    revP: 'Lee lo que dicen los pacientes con sus propias palabras, en plataformas que no controlamos.',
+    revTag: '[Aquí se conectan las reseñas de Google al lanzar el sitio]',
+    logo: '[Logotipo de acreditación]',
+    standards: [
+      { h: 'Credenciales completas a la vista', p: 'La formación y la cédula profesional de cada dentista aparecen en su perfil.' },
+      { h: 'Sin presión ni ventas extra', p: 'Tu plan incluye solo lo que tu dentista recomienda, con alternativas cuando existen.' },
+      { h: 'Tu información es privada', p: 'Pedimos expedientes clínicos solo por un canal seguro, nunca por formulario web ni WhatsApp.' },
+      { h: 'Respuestas claras sobre riesgos', p: 'Tu dentista te explica los límites de cada opción, no solo sus beneficios.' },
+    ],
+    coEye: 'Costos',
+    coH: 'Presupuestos claros antes de decidir.',
+    coP: 'Los honorarios dependen de tu diagnóstico, los materiales y el número de citas. Así se organiza normalmente cada tratamiento; tu presupuesto personal llega desglosado.',
+    coCta: 'Ver guía de costos',
+    coNote: 'Los tiempos son ejemplos habituales; tu dentista confirma los de tu caso. Los precios aparecen "Por confirmar" hasta que la clínica proporcione sus honorarios verificados.',
+    jEye: 'Cómo funciona',
+    jH: 'Tu proceso, paso a paso.',
+    steps: [
+      { h: 'Cuéntanos qué buscas', p: 'Envía una solicitud breve. En esta etapa no necesitamos expedientes médicos.' },
+      { h: 'Conoce a tu dentista en línea', p: 'Una videollamada para hablar de opciones, tiempos y qué esperar.' },
+      { h: 'Recibe tu plan', p: 'Un plan de tratamiento por escrito y un presupuesto desglosado, sin compromiso.' },
+      { h: 'Tratamiento en Playa', p: 'Tu coordinador agenda las citas según tu estancia y está al pendiente cada día.' },
+      { h: 'Seguimiento en casa', p: 'Llamadas de seguimiento al regresar y un plan claro para tu siguiente visita, si la hay.' },
+    ],
+    tvEye: 'Planea tu viaje',
+    tvH: 'Llegar es lo más fácil.',
+    facts: [
+      { h: 'Vuela a Cancún (CUN)', p: 'El Aeropuerto Internacional de Cancún tiene vuelos directos desde muchas ciudades de México, Estados Unidos y Canadá.' },
+      { h: 'Cerca de una hora a Playa', p: 'El trayecto por la costa toma entre 45 y 60 minutos. Tu coordinador te recomienda opciones de traslado.' },
+      { h: 'Hospédate cerca de la clínica', p: 'Te compartimos hoteles y rentas a poca distancia caminando, de sencillos a boutique.' },
+      { h: 'Reserva tiempo para descansar', p: 'Algunos tratamientos requieren días tranquilos de recuperación. Te diremos qué actividades conviene posponer y cuándo puedes volver al mar.' },
+    ],
+    tvLink: 'Lee la guía para planear tu viaje',
+    fqEye: 'Preguntas',
+    fqH: 'Preguntas frecuentes.',
+    fqP: '¿Te quedan dudas? Pregúntanos lo que quieras durante tu videollamada.',
+    fqLink: 'Todas las preguntas',
+  },
+}[locale];
+const nums = ['01', '02', '03', '04', '05'];
+const faqs = homeFaqs(locale);
+const dentists = site.dentists.slice(0, 2);
+---
+<BaseLayout locale={locale} title={copy.title} description={copy.description} alternates={alternates} image={p.hero.src.src} schema={[clinicSchema(locale), websiteSchema(locale), faqSchema(faqs)]}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">{copy.eyebrow}</span>
+          <h1>{copy.h1a}<em>{copy.h1b}</em></h1>
+        </div>
+        <div>
+          <p class="lede">{copy.sub}</p>
+          <div class="hero-ctas">
+            <a class="btn" href={`${pathFor('contact', locale)}#consultation`} data-cta>{ui.cta}<Icon name="arrow" /></a>
+            <a class="btn btn-ghost" href={pathFor('costs', locale)}>{copy.cta2}</a>
+          </div>
+          <p class="small muted">{copy.note}</p>
+        </div>
+      </div>
+      <Image class="photo hero-img" src={p.hero.src} alt={p.hero.alt[locale]} widths={[640, 1024, 1440, 2000]} sizes="(max-width: 1240px) 100vw, 1144px" loading="eager" fetchpriority="high" />
+      <div class="trust">
+        {copy.trust.map((x, i) => <div><span class="num">{nums[i]}</span><h2 class="h3" style="font-size:22px;margin-bottom:10px">{x.h}</h2><p>{x.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sage" style="margin-top:88px">
+    <div class="wrap two">
+      <Image class="photo" style="aspect-ratio:1/1" src={p.intro.src} alt={p.intro.alt[locale]} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 560px" />
+      <div class="stack">
+        <span class="eyebrow" style="margin-bottom:0">{copy.introEye}</span>
+        <h2 class="h2">{copy.introH}</h2>
+        <p class="lede">{copy.intro[0]}</p>
+        <p class="muted">{copy.intro[1]}</p>
+        <p class="muted">{copy.intro[2]}</p>
+        <div><a class="tlink" href={pathFor('dental-tourism', locale)}>{copy.introLink}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">{copy.trEye}</span><h2 class="h2">{copy.trH}</h2></div>
+        <a class="btn btn-ghost" href={pathFor('treatments', locale)}>{ui.viewAll}</a>
+      </div>
+      <TreatmentGrid locale={locale} />
+    </div>
+  </section>
+
+  <section class="sec sec-sage">
+    <div class="wrap">
+      <div class="two">
+        <div class="stack">
+          <span class="eyebrow" style="margin-bottom:0">{copy.clEye}</span>
+          <h2 class="h2">{copy.clH}</h2>
+          <p class="lede">{copy.clP}</p>
+          <div><a class="tlink" href={pathFor('dentists', locale)}>{copy.clLink}</a></div>
+        </div>
+        <Image class="photo" style="aspect-ratio:16/10" src={p.clinic.src} alt={p.clinic.alt[locale]} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 560px" />
+      </div>
+      <div class="docs">
+        {dentists.map((d) => (
+          <div class="doc">
+            <Image class="photo" src={d.photo} alt={d.photoAlt[locale]} widths={[240, 400]} sizes="160px" />
+            <div>
+              <h3>{d.name}</h3>
+              <p class="muted">{d.role[locale]}</p>
+              {d.licence
+                ? <p class="small" style="margin-top:10px">{locale === 'en' ? 'Professional licence' : 'Cédula profesional'}: {d.licence}</p>
+                : <span class="ph-tag" style="margin-top:12px">{locale === 'en' ? '[Qualifications and professional licence, supplied by the clinic]' : '[Formación y cédula profesional, proporcionadas por la clínica]'}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">{copy.tsEye}</span><h2 class="h2">{copy.tsH}</h2></div></div>
+      <div class="two top">
+        <div class="box">
+          <h3 class="h3">{copy.revH}</h3>
+          <p class="muted">{copy.revP}</p>
+          <span class="ph-tag" style="align-self:flex-start">{copy.revTag}</span>
+          <div class="logos"><span>{copy.logo}</span><span>{copy.logo}</span><span>{copy.logo}</span></div>
+        </div>
+        <div class="grid2">
+          {copy.standards.map((s) => <div><h3>{s.h}</h3><p>{s.p}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sand">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">{copy.coEye}</span><h2 class="h2">{copy.coH}</h2><p class="lede" style="margin-top:20px">{copy.coP}</p></div>
+        <a class="btn" href={pathFor('costs', locale)}>{copy.coCta}</a>
+      </div>
+      <CostTable locale={locale} />
+      <p class="small muted" style="margin-top:24px;max-width:760px">{copy.coNote}</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">{copy.jEye}</span><h2 class="h2">{copy.jH}</h2></div></div>
+      <ol class="steps">
+        {copy.steps.map((s, i) => <li class="step"><span class="num" style="margin-bottom:0">{nums[i]}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec-sage">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">{copy.tvEye}</span>
+        <h2 class="h2">{copy.tvH}</h2>
+        <div class="grid2" style="margin-top:40px">
+          {copy.facts.map((f) => <div><h3>{f.h}</h3><p>{f.p}</p></div>)}
+        </div>
+        <div style="margin-top:36px"><a class="tlink" href={pathFor('plan-trip', locale)}>{copy.tvLink}</a></div>
+      </div>
+      <Image class="photo" style="aspect-ratio:1/1" src={p.travel.src} alt={p.travel.alt[locale]} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 560px" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap faq-wrap">
+      <div>
+        <span class="eyebrow">{copy.fqEye}</span>
+        <h2 class="h2">{copy.fqH}</h2>
+        <p class="muted" style="margin-top:20px">{copy.fqP}</p>
+        <div style="margin-top:28px"><a class="tlink" href={pathFor('faq', locale)}>{copy.fqLink}</a></div>
+      </div>
+      <FaqList items={faqs} />
+    </div>
+  </section>
+
+  <Consultation locale={locale} />
+</BaseLayout>
